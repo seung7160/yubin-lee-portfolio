@@ -20,7 +20,10 @@ draft('commerce-02','e-commerce','Project 02','두 번째 상품 상세페이지
 {...draft('advertising-01','advertising','Awareness','강렬한 비주얼과 광고 카피 중심','CAMPAIGN 01'),overview:'브랜드 인지 및 관심 유도'},
 {...draft('advertising-02','advertising','Conversion','상품의 경쟁력, 혜택, CTA 중심','CAMPAIGN 02'),overview:'상품 구매 및 행동 유도'},
 {...draft('film-01','films','AI 광고 영상','기획과 장면을 연결하는 광고 영상','FILM 01'),lead:{kind:'video',title:'AI 광고 영상'}},
-{...draft('film-02','films','AI 활용 영상','실험과 제작 과정을 담은 영상','FILM 02'),lead:{kind:'video',title:'AI 활용 영상'}},
+{...draft('film-02','films','AI 활용 영상','금동 봉황모양 꾸미개 · 고구려 유물을 소재로 한 AI 영상','FILM 02'),
+  lead:{kind:'video',title:'AI 활용 영상 — 금동 봉황모양 꾸미개',src:'media/films/bonghwang.mp4',poster:'media/films/bonghwang-poster.jpg',mimeType:'video/mp4'},
+  cover:{kind:'image',alt:'AI 활용 영상 대표 장면',src:'media/films/bonghwang-poster.jpg'},
+  facts:[['형식','AI 영상 · 1920×1080 · 30fps'],['러닝타임','1분 9초'],['역할','기획 · 편집'],['사용 도구','생성형 AI · After Effects'],['작업 설명','고구려 금동 봉황모양 꾸미개를 소재로, 생성형 AI로 만든 장면에 내레이션과 BGM을 더해 After Effects에서 편집했습니다.']]},
 draft('save-slot','save-slot','SAVE SLOT','게임 큐레이션 인스타그램 계정','INSTAGRAM'),
 draft('last-rescue','last-rescue','LAST RESCUE','포켓몬 팬 게임','FAN GAME')];
 export const workflow=[{number:'01',title:'Structure',korean:'구조화',body:'목적을 파악하고 제작 방향을 설계합니다.'},{number:'02',title:'Execution',korean:'실행',body:'아이디어를 실제로 작동하는 결과물로 구현합니다.'},{number:'03',title:'Refinement',korean:'개선',body:'결과물을 분석하고 더 나은 제작 방식을 탐색합니다.'}];

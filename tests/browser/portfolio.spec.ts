@@ -46,12 +46,14 @@ test('unregistered imagery stays empty, SAVE SLOT shows its feed; everything loa
   const requests:string[]=[];page.on('request',r=>{if(['image','media'].includes(r.resourceType()))requests.push(new URL(r.url()).pathname);});
   await page.goto('/');await page.evaluate(()=>document.fonts.ready);await expect(page.getByRole('heading',{name:'YUBIN LEE',exact:true})).toBeVisible();
   await expect(page.locator('.mobius')).toHaveCount(2);
-  for(const path of ['e-commerce','project/commerce-01/result','project/commerce-01/detail-page','advertising','films','last-rescue','profile']){
-    await page.goto('/#/'+path);await settle(page);await expect(page.locator('.window-scroll img:not(.profile-wordmark)')).toHaveCount(0);await expect(page.locator('video')).toHaveCount(0);
+  for(const path of ['e-commerce','project/commerce-01/result','project/commerce-01/detail-page','advertising','project/film-01/result','last-rescue','profile']){
+    await page.goto('/#/'+path);await settle(page);await expect(page.locator('.window-scroll img:not(.profile-wordmark):not(.film-thumbnails img)')).toHaveCount(0);await expect(page.locator('video')).toHaveCount(0);
   }
+  // (film thumbnails link to other films, so the Film 01 page may show Film 02's cover)
   await page.goto('/#/save-slot');await settle(page);await expect(page.locator('.social-grid img')).toHaveCount(6);
   await page.locator('.social-grid img').last().scrollIntoViewIfNeeded();await page.waitForLoadState('networkidle');
-  expect(requests.every(p=>p.includes('/assets/desktop/')||p.includes('/media/saveslot/'))).toBe(true);
+  await page.goto('/#/films');await settle(page);await expect(page.locator('video source')).toHaveAttribute('src',/media\/films\/bonghwang\.mp4$/);
+  expect(requests.every(p=>p.includes('/assets/desktop/')||p.includes('/media/saveslot/')||p.includes('/media/films/'))).toBe(true);
   const broken=await page.locator('img').evaluateAll(ns=>ns.filter(n=>!(n as HTMLImageElement).complete||(n as HTMLImageElement).naturalWidth===0).map(n=>n.getAttribute('src')));expect(broken).toEqual([]);
 });
 test('mobile and tablet layouts: all icons, full-screen content, focus trap, no overflow',async({page})=>{

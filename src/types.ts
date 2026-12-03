@@ -12,5 +12,6 @@ export type Project = {
   cover: ImageMedia; lead: Media; overview: string; scope: string[];
   result: ContentBlock[]; process: ContentBlock[];
   aiWorkflow: ContentBlock[]; role?: string; period?: string; tools?: string[];
+  facts?: [string, string][];
 };
 export type Section = { id: SectionId; label: string; icon: string; eyebrow: string; intro: string };
