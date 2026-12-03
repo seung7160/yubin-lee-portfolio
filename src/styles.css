@@ -257,3 +257,13 @@
 
 /* fit-to-window: App sets --fit on .window-scroll when content would overflow */
 .window-scroll>.window-page{zoom:var(--fit,1)}
+
+/* SAVE SLOT: real 4:5 carousel covers + account */
+.social-grid .media img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.social-grid .media-placeholder{aspect-ratio:4/5}
+.section-save-slot .social-grid{width:min(calc((100cqh - 46px)/2*.8*3 + 20px),58cqw)}
+img.account-avatar{object-fit:cover;border:1px solid var(--line)}
+.account-head h3,.account-head h3 a{color:var(--ink);text-decoration:none}
+.account-head h3 a:hover{text-decoration:underline}
+.account-stats dd{color:var(--ink)}
+@media(max-width:900px){.section-save-slot .social-grid{width:100%}}

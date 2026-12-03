@@ -42,14 +42,16 @@ test('advertising campaign, tabs and image expansion use the same window',async(
   await page.getByRole('link',{name:'광고 이미지 확대'}).click();await expect(page.getByRole('heading',{name:'Conversion / MAIN VISUAL'})).toBeVisible();await expect(page.getByRole('dialog')).toHaveCount(1);
   await page.getByRole('button',{name:'뒤로 가기'}).click();await page.getByRole('link',{name:'프로세스',exact:true}).click();await expect(page.getByRole('heading',{name:'기획 의도',exact:true})).toBeVisible();
 });
-test('project imagery and videos stay unregistered; branding loads locally',async({page})=>{
+test('unregistered imagery stays empty, SAVE SLOT shows its feed; everything loads locally',async({page})=>{
   const requests:string[]=[];page.on('request',r=>{if(['image','media'].includes(r.resourceType()))requests.push(new URL(r.url()).pathname);});
   await page.goto('/');await page.evaluate(()=>document.fonts.ready);await expect(page.getByRole('heading',{name:'YUBIN LEE',exact:true})).toBeVisible();
   await expect(page.locator('.mobius')).toHaveCount(2);
-  for(const path of ['e-commerce','project/commerce-01/result','project/commerce-01/detail-page','advertising','films','save-slot','last-rescue','profile']){
+  for(const path of ['e-commerce','project/commerce-01/result','project/commerce-01/detail-page','advertising','films','last-rescue','profile']){
     await page.goto('/#/'+path);await settle(page);await expect(page.locator('.window-scroll img:not(.profile-wordmark)')).toHaveCount(0);await expect(page.locator('video')).toHaveCount(0);
   }
-  expect(requests.every(p=>p.includes('/assets/desktop/'))).toBe(true);
+  await page.goto('/#/save-slot');await settle(page);await expect(page.locator('.social-grid img')).toHaveCount(6);
+  await page.locator('.social-grid img').last().scrollIntoViewIfNeeded();await page.waitForLoadState('networkidle');
+  expect(requests.every(p=>p.includes('/assets/desktop/')||p.includes('/media/saveslot/'))).toBe(true);
   const broken=await page.locator('img').evaluateAll(ns=>ns.filter(n=>!(n as HTMLImageElement).complete||(n as HTMLImageElement).naturalWidth===0).map(n=>n.getAttribute('src')));expect(broken).toEqual([]);
 });
 test('mobile and tablet layouts: all icons, full-screen content, focus trap, no overflow',async({page})=>{
