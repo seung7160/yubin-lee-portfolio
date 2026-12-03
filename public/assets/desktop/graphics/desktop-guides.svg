@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect id="frame" x="0" y="0" width="1440" height="900" fill="none" stroke="none"/>
+<circle cx="36" cy="26" r="6" fill="#CFCFCC"/>
+<circle cx="57" cy="26" r="6" fill="#CFCFCC"/>
+<circle cx="78" cy="26" r="6" fill="#CFCFCC"/>
+<g><path d="M212 78 H242 M212 78 V108" fill="none" stroke="#111111" stroke-width="1"/><path d="M204 78 H212 M212 70 V78" fill="none" stroke="#B8B8B8" stroke-width="1"/><circle cx="212" cy="78" r="2.2" fill="#111111"/></g>
+<g><path d="M1361 78 H1331 M1361 78 V108" fill="none" stroke="#111111" stroke-width="1"/><path d="M1369 78 H1361 M1361 70 V78" fill="none" stroke="#B8B8B8" stroke-width="1"/><circle cx="1361" cy="78" r="2.2" fill="#111111"/></g>
+<g><path d="M212 736 H242 M212 736 V706" fill="none" stroke="#111111" stroke-width="1"/><path d="M204 736 H212 M212 744 V736" fill="none" stroke="#B8B8B8" stroke-width="1"/><circle cx="212" cy="736" r="2.2" fill="#111111"/></g>
+<g><path d="M1361 736 H1331 M1361 736 V706" fill="none" stroke="#111111" stroke-width="1"/><path d="M1369 736 H1361 M1361 744 V736" fill="none" stroke="#B8B8B8" stroke-width="1"/><circle cx="1361" cy="736" r="2.2" fill="#111111"/></g>
+<path d="M789 83 V111 M775 97 H803" fill="none" stroke="#111111" stroke-width="1"/>
+<path d="M789 703 V731 M775 717 H803" fill="none" stroke="#111111" stroke-width="1"/>
+<path d="M221 393 V421 M207 407 H235" fill="none" stroke="#111111" stroke-width="1"/>
+<path d="M1351 393 V421 M1337 407 H1365" fill="none" stroke="#111111" stroke-width="1"/>
+</svg>

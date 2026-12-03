@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.local/
+private/
+.env*
+!.env.example
+*.pdf
+*.docx
+*.ai
+*.psd
+playwright-report/
+test-results/
+.npm-cache/
+
+# working files kept out of the repo
+/assets/
+/ad-film/
+/tools/
+/planning/
+/.claude/
+*.blend
+*.blend1
+*.hwp

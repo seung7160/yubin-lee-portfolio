@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440">
+<rect id="frame" x="0" y="0" width="900" height="440" fill="none" stroke="none"/>
+<path id="orbit" d="M856.43 95.74 C880.65 174.96 718.32 294.82 493.86 363.45 C269.39 432.07 67.79 423.48 43.57 344.26 C19.35 265.04 181.68 145.18 406.14 76.55 C630.61 7.93 832.21 16.52 856.43 95.74 Z" fill="none" stroke="#111111" stroke-width="1.2"/>
+<g id="anchors"><rect x="598.08" y="31.01" width="8" height="8" fill="#111111"/><rect x="216.47" y="147.68" width="8" height="8" fill="#111111"/><rect x="293.92" y="400.99" width="8" height="8" fill="#111111"/><rect x="675.53" y="284.32" width="8" height="8" fill="#111111"/></g>
+</svg>

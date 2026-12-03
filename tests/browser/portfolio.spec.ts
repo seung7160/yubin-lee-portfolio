@@ -1,0 +1,75 @@
+import {test,expect} from '@playwright/test';
+const labels=['Profile','E-commerce','Advertising','Films','SAVE SLOT','LAST RESCUE','Process','Resume','Contact'];
+const browserErrors=new WeakMap<import('@playwright/test').Page,string[]>();
+test.beforeEach(async({page})=>{const errors:string[]=[];browserErrors.set(page,errors);page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});});
+test.afterEach(async({page})=>expect(browserErrors.get(page)).toEqual([]));
+async function settle(page:import('@playwright/test').Page){
+  await expect(page.getByRole('dialog')).toHaveCSS('opacity','1');
+  await expect(page.locator('.window-scroll > div')).toHaveCSS('opacity','1');
+  await page.evaluate(()=>document.fonts.ready);
+}
+test('nine icons replace one window; expand, restore, close, Escape and focus return',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  await page.goto('/');await expect(page.getByRole('dialog')).toHaveCount(0);
+  for(const label of labels){await page.getByRole('link',{name:label+' 열기',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(1);await expect(page.getByRole('heading',{name:label,exact:true,level:2})).toBeVisible();}
+  await settle(page);const normal=await page.getByRole('dialog').boundingBox();
+  await page.getByRole('button',{name:'창 전체화면 확대'}).click();
+  await expect.poll(async()=>(await page.getByRole('dialog').boundingBox())!.width).toBeGreaterThan(normal!.width+100);
+  await page.getByRole('button',{name:'창 크기 복원'}).click();await expect.poll(async()=>Math.abs((await page.getByRole('dialog').boundingBox())!.width-normal!.width)).toBeLessThan(2);
+  await page.getByRole('button',{name:'창 닫기'}).click();await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.getByRole('link',{name:'Profile 열기',exact:true}).click();await settle(page);await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.getByRole('link',{name:'Profile 열기',exact:true})).toBeFocused();
+  expect(errors).toEqual([]);
+});
+test('commerce filters, overview, result, process, AI workflow and independent detail scroll',async({page})=>{
+  await page.goto('/#/e-commerce');await expect(page.locator('.project-card')).toHaveCount(2);
+  await page.getByRole('button',{name:'CONTENT',exact:true}).click();await expect(page.getByText('등록된 프로젝트가 없습니다.')).toBeVisible();
+  await page.getByRole('button',{name:'ALL',exact:true}).click();await page.locator('.project-card').first().click();
+  await expect(page).toHaveURL(/#\/project\/commerce-01$/);await expect(page.locator('.project-first-spread .project-info')).toBeVisible();
+  const art=await page.locator('.project-first-spread .overview-art').boundingBox(),info=await page.locator('.project-info').boundingBox();
+  expect(info!.x).toBeGreaterThan(art!.x+art!.width);
+  await page.getByRole('button',{name:'이미지 3',exact:true}).click();await expect(page.getByRole('button',{name:'이미지 3',exact:true})).toHaveAttribute('aria-pressed','true');
+  await page.getByRole('link',{name:'CASE STUDY 보기 ↗'}).click();await expect(page).toHaveURL(/\/result$/);
+  await page.getByRole('link',{name:'프로세스',exact:true}).click();await expect(page.getByRole('heading',{name:'시안 및 수정 과정',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'AI 활용 과정',exact:true}).click();await expect(page.getByRole('heading',{name:'AI 활용 과정',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'결과물',exact:true}).click();await page.getByRole('link',{name:'상세페이지 전체 보기 ↗'}).click();
+  await expect(page.getByRole('img',{name:'상세페이지 이미지 영역 · 미등록'})).toBeVisible();await page.locator('.window-scroll').evaluate(el=>el.scrollTop=el.scrollHeight);
+  expect(await page.evaluate(()=>window.scrollY)).toBe(0);expect(await page.locator('.window-scroll').evaluate(el=>el.scrollTop)).toBeGreaterThan(500);
+  await page.reload();await expect(page.getByRole('heading',{name:'First Night Box',exact:true})).toBeVisible();
+});
+test('advertising campaign, tabs and image expansion use the same window',async({page})=>{
+  await page.goto('/#/advertising');await expect(page.getByRole('heading',{name:'Awareness',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'02 / CONVERSION',exact:true}).click();await expect(page.getByRole('heading',{name:'Conversion',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'광고 이미지 확대'}).click();await expect(page.getByRole('heading',{name:'Conversion / MAIN VISUAL'})).toBeVisible();await expect(page.getByRole('dialog')).toHaveCount(1);
+  await page.getByRole('button',{name:'뒤로 가기'}).click();await page.getByRole('link',{name:'프로세스',exact:true}).click();await expect(page.getByRole('heading',{name:'기획 의도',exact:true})).toBeVisible();
+});
+test('project imagery and videos stay unregistered; branding loads locally',async({page})=>{
+  const requests:string[]=[];page.on('request',r=>{if(['image','media'].includes(r.resourceType()))requests.push(new URL(r.url()).pathname);});
+  await page.goto('/');await page.evaluate(()=>document.fonts.ready);await expect(page.getByRole('heading',{name:'YUBIN LEE',exact:true})).toBeVisible();
+  await expect(page.locator('.mobius')).toHaveCount(2);
+  for(const path of ['e-commerce','project/commerce-01/result','project/commerce-01/detail-page','advertising','films','save-slot','last-rescue','profile']){
+    await page.goto('/#/'+path);await settle(page);await expect(page.locator('.window-scroll img:not(.profile-wordmark)')).toHaveCount(0);await expect(page.locator('video')).toHaveCount(0);
+  }
+  expect(requests.every(p=>p.includes('/assets/desktop/'))).toBe(true);
+  const broken=await page.locator('img').evaluateAll(ns=>ns.filter(n=>!(n as HTMLImageElement).complete||(n as HTMLImageElement).naturalWidth===0).map(n=>n.getAttribute('src')));expect(broken).toEqual([]);
+});
+test('mobile and tablet layouts: all icons, full-screen content, focus trap, no overflow',async({page})=>{
+  for(const size of [{width:320,height:568},{width:390,height:844},{width:768,height:1024}]){
+    await page.setViewportSize(size);await page.goto('/');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    for(const label of labels){await page.getByRole('link',{name:label+' 열기',exact:true}).click();await expect(page.getByRole('heading',{name:label,exact:true,level:2})).toBeVisible();await expect(page.getByRole('dialog')).toHaveCount(1);expect(await page.locator('.window-scroll').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);await page.getByRole('button',{name:'창 닫기'}).click();await expect(page.getByRole('dialog')).toHaveCount(0);}
+    await page.goto('/#/project/commerce-01');await settle(page);
+    expect((await page.getByRole('dialog').boundingBox())!.width).toBeGreaterThan(size.width-24);
+    await page.getByRole('button',{name:'창 닫기'}).focus();await page.keyboard.press('Tab');await expect(page.getByRole('button',{name:'이미지 1',exact:true})).toBeFocused();
+    await page.getByRole('button',{name:'창 닫기'}).focus();await page.keyboard.press('Shift+Tab');await expect(page.getByRole('button',{name:'뒤로 가기'})).toBeFocused();await page.keyboard.press('Shift+Tab');await expect(page.getByRole('link',{name:'CASE STUDY 보기 ↗'})).toBeFocused();
+  }
+});
+test('reduced motion, invalid links, reload and local desktop captures',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/unknown');await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.goto('/');await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'.local/source-desktop-home.png',fullPage:true});
+  await page.goto('/#/e-commerce');await settle(page);await page.screenshot({path:'.local/source-desktop-commerce.png'});
+  await page.goto('/#/project/commerce-01/result');await settle(page);await page.screenshot({path:'.local/source-desktop-project.png'});
+  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.screenshot({path:'.local/source-mobile-home.png',fullPage:true});
+  await page.goto('/#/profile');await settle(page);await page.screenshot({path:'.local/source-mobile-profile.png'});
+  await page.goto('/#/project/commerce-01/result');await settle(page);await page.screenshot({path:'.local/source-mobile-project.png'});
+  await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);
+});
