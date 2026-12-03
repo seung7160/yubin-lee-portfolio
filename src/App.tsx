@@ -26,6 +26,26 @@ export default function App(){
   useEffect(()=>{const update=()=>setView(parseRoute(window.location.hash,projects));window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update);},[]);
   useEffect(()=>setExpanded(false),[view?.section]);
   useEffect(()=>{if(view){scrollRef.current?.scrollTo(0,0);windowRef.current?.focus({preventScroll:true});}},[routeKey]);
+  // Shrink the page just enough to fit the window on short screens instead of showing a scrollbar.
+  useEffect(()=>{
+    const el=scrollRef.current;if(!el)return;
+    let busy=false;
+    const fit=()=>{
+      if(busy)return;busy=true;
+      if(compact){el.style.removeProperty('--fit');busy=false;return;}
+      el.style.setProperty('--fit','1');
+      let f=1;
+      for(let i=0;i<4;i++){
+        const over=el.scrollHeight/el.clientHeight;
+        if(over<=1.002||f<=.72)break;
+        f=Math.max(.72,f/over-.004);el.style.setProperty('--fit',f.toFixed(3));
+      }
+      busy=false;
+    };
+    const ro=new ResizeObserver(()=>requestAnimationFrame(fit));ro.observe(el);
+    const timers=[0,120,320,700].map(t=>window.setTimeout(fit,t));
+    return()=>{ro.disconnect();timers.forEach(clearTimeout);};
+  },[routeKey,compact,expanded]);
   useEffect(()=>{const old=document.body.style.overflow;if(modal)document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old;};},[modal]);
   function close(){
     const target=lastTrigger.current||document.querySelector<HTMLAnchorElement>('[data-section="'+view?.section+'"]');

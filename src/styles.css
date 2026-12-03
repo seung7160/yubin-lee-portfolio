@@ -254,3 +254,6 @@
 }
 @media(min-width:901px){.section-resume{padding-bottom:22px}.resume-group{margin-bottom:24px}.resume-row{padding:11px 0}}
 .window-layer.is-centered.is-expanded{inset:16px;padding:0;align-items:stretch}
+
+/* fit-to-window: App sets --fit on .window-scroll when content would overflow */
+.window-scroll>.window-page{zoom:var(--fit,1)}
