@@ -24,6 +24,10 @@ draft('commerce-02','e-commerce','Project 02','두 번째 상품 상세페이지
   lead:{kind:'video',title:'AI 활용 영상 — 금동 봉황모양 꾸미개',src:'media/films/bonghwang.mp4',poster:'media/films/bonghwang-poster.jpg',mimeType:'video/mp4'},
   cover:{kind:'image',alt:'AI 활용 영상 대표 장면',src:'media/films/bonghwang-poster.jpg'},
   facts:[['형식','AI 영상 · 1920×1080 · 30fps'],['러닝타임','1분 9초'],['역할','기획 · 편집'],['사용 도구','생성형 AI · After Effects'],['작업 설명','고구려 금동 봉황모양 꾸미개를 소재로, 생성형 AI로 만든 장면에 내레이션과 BGM을 더해 After Effects에서 편집했습니다.']]},
+{...draft('film-03','films','소개팅 대타','숏드라마 · 기획부터 편집, 사운드까지 직접 제작','FILM 03'),
+  lead:{kind:'video',title:'숏드라마 — 소개팅 대타',src:'media/films/sogaeting.mp4',poster:'media/films/sogaeting-poster.jpg',mimeType:'video/mp4'},
+  cover:{kind:'image',alt:'숏드라마 소개팅 대타 대표 장면',src:'media/films/sogaeting-poster.jpg'},
+  facts:[['형식','숏드라마 · 1920×1080 · 30fps'],['러닝타임','2분 42초'],['작업 시기','2026.06 · 과제'],['역할','촬영을 제외한 전 과정 (기획 · 디렉팅 · 영상 편집 · 사운드 편집)'],['사용 도구','Premiere Pro · After Effects'],['작업 설명','숏드라마를 직접 만들어 보고 싶어 시작한 과제입니다. 촬영을 제외한 기획, 디렉팅, 편집, 사운드까지 전 과정을 맡았습니다.']]},
 draft('save-slot','save-slot','SAVE SLOT','게임 큐레이션 인스타그램 계정','INSTAGRAM'),
 draft('last-rescue','last-rescue','LAST RESCUE','포켓몬 팬 게임','FAN GAME')];
 export const workflow=[{number:'01',title:'Structure',korean:'구조화',body:'목적을 파악하고 제작 방향을 설계합니다.'},{number:'02',title:'Execution',korean:'실행',body:'아이디어를 실제로 작동하는 결과물로 구현합니다.'},{number:'03',title:'Refinement',korean:'개선',body:'결과물을 분석하고 더 나은 제작 방식을 탐색합니다.'}];
