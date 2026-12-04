@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<rect id="frame" x="0" y="0" width="48" height="48" fill="none" stroke="none"/>
+<rect x="13.5" y="12" width="3" height="3" fill="#111111"/>
+<rect x="31.5" y="12" width="3" height="3" fill="#111111"/>
+<rect x="16.5" y="15" width="3" height="3" fill="#111111"/>
+<rect x="28.5" y="15" width="3" height="3" fill="#111111"/>
+<rect x="13.5" y="18" width="21" height="3" fill="#111111"/>
+<rect x="10.5" y="21" width="6" height="3" fill="#111111"/>
+<rect x="19.5" y="21" width="9" height="3" fill="#111111"/>
+<rect x="31.5" y="21" width="6" height="3" fill="#111111"/>
+<rect x="7.5" y="24" width="33" height="3" fill="#111111"/>
+<rect x="7.5" y="27" width="3" height="3" fill="#111111"/>
+<rect x="13.5" y="27" width="21" height="3" fill="#111111"/>
+<rect x="37.5" y="27" width="3" height="3" fill="#111111"/>
+<rect x="7.5" y="30" width="3" height="3" fill="#111111"/>
+<rect x="13.5" y="30" width="3" height="3" fill="#111111"/>
+<rect x="31.5" y="30" width="3" height="3" fill="#111111"/>
+<rect x="37.5" y="30" width="3" height="3" fill="#111111"/>
+<rect x="16.5" y="33" width="6" height="3" fill="#111111"/>
+<rect x="25.5" y="33" width="6" height="3" fill="#111111"/>
+</svg>

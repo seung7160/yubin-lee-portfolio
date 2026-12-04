@@ -1,0 +1,6 @@
+<svg width="72" height="64" viewBox="0 0 72 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M58 9H14C11.2386 9 9 11.2386 9 14V51C9 53.7614 11.2386 56 14 56H58C60.7614 56 63 53.7614 63 51V14C63 11.2386 60.7614 9 58 9Z" fill="#F3F3EE" stroke-width="2" stroke="#23251F"/>
+<path d="M9 22H63ZM27 22V56ZM45 22V56ZM9 39H63Z" fill="black"/>
+<path d="M9 22H63M27 22V56M45 22V56M9 39H63" stroke-width="2" stroke="#23251F"/>
+<path d="M43 16L55 4L62 11L50 23L40 26L43 16Z" fill="#D9F27B" stroke-width="2" stroke="#23251F"/>
+</svg>
