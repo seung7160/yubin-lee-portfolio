@@ -1,0 +1,128 @@
+[
+  {
+    "file": "picnic-cover.jpg",
+    "width": 1080,
+    "height": 1350,
+    "bytes": 333019,
+    "sha256": "9b102a67246d9398e39e1445457d9e8f1ce1cf2be08174441cab23afcc89c5bf"
+  },
+  {
+    "file": "picnic-cover-study-a.jpg",
+    "width": 1080,
+    "height": 1350,
+    "bytes": 321679,
+    "sha256": "c81f435f76fd298a468126d1b7e79653278c743c422889a3a7ba37a8effeff80"
+  },
+  {
+    "file": "picnic-detail.jpg",
+    "width": 860,
+    "height": 5280,
+    "bytes": 949797,
+    "sha256": "75482b0fe7229511de24d1c060f3dbebd9a28d5bdc34b167fb88c329ab93f49f"
+  },
+  {
+    "file": "awareness-feed.jpg",
+    "width": 1080,
+    "height": 1350,
+    "bytes": 297111,
+    "sha256": "cd25ba33e5896bb1ed18d69102d514de2410eb41fb64612e52ffe6bbc5957201"
+  },
+  {
+    "file": "conversion-feed.jpg",
+    "width": 1080,
+    "height": 1350,
+    "bytes": 226808,
+    "sha256": "a9c838c751dc005b5e795581ae03aff83aca897b09b415ae9da9d88517473893"
+  },
+  {
+    "file": "awareness-story.jpg",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 339576,
+    "sha256": "a276d6c307e6071a041bb10c486a40f1cecc9a7e9d1e6dc8efbd3a02bcb84631"
+  },
+  {
+    "file": "conversion-story.jpg",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 277208,
+    "sha256": "e82aa8bdb442c9140f62303dd785c56815d4312800b21ec2e202b32188df0577"
+  },
+  {
+    "file": "awareness-banner.jpg",
+    "width": 1200,
+    "height": 628,
+    "bytes": 167246,
+    "sha256": "958c9bb17a975de1ffa8a05da7a49dacca2b2f907008432f9575c7c81995bf0b"
+  },
+  {
+    "file": "conversion-banner.jpg",
+    "width": 1200,
+    "height": 628,
+    "bytes": 136685,
+    "sha256": "bd967170ce3de0732dd1c9c9662d2637023f64c660f2cc58e237d880b67c06f5"
+  },
+  {
+    "file": "picnic-process.jpg",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 287884,
+    "sha256": "5dde7649d814e75194f8a9d461a818d4c328b8796b546dd4d7baadc9d3c2b50c"
+  },
+  {
+    "file": "advertising-process.jpg",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 250212,
+    "sha256": "2c0f622d746d04e6d876f0e16615ad2f8aaea9b09e18efe9e89f7745b83c6643"
+  },
+  {
+    "file": "picnic-ai-workflow.jpg",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 287897,
+    "sha256": "caa8eb8a6e0cf059353e1dfc941c9c7a0ce81fe3946863799f55d05950d34226"
+  },
+  {
+    "file": "night-ai-workflow.jpg",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 242857,
+    "sha256": "b0a18c4c0e6fd576b331ea0a5f4c531e2b2610898e5a4b9c9dd5758bfe3b3bb9"
+  },
+  {
+    "file": "picnic-hero.jpg",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 484680,
+    "sha256": "32f22461fdab2314efd3aa9d2c47ed4904a338fe8e5167a1bff69920c642eb7b"
+  },
+  {
+    "file": "picnic-flatlay.jpg",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 455009,
+    "sha256": "e26959c3889e927461f76650517b17b03db0f522fb80eee5da303dcc71f3591e"
+  },
+  {
+    "file": "first-night-flatlay.jpg",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 290216,
+    "sha256": "f9522c4e8b88cdc16649988be3fba43e38ceb25d8e0043197d4703bd1dd4dc81"
+  },
+  {
+    "file": "first-night-cover.jpg",
+    "width": 860,
+    "height": 1280,
+    "bytes": 271888,
+    "sha256": "df91c693001233d940339acda881079c5dcb545b5471dbc3b6b6edd200f92e06"
+  },
+  {
+    "file": "first-night-detail.jpg",
+    "width": 860,
+    "height": 11858,
+    "bytes": 1900936,
+    "sha256": "dd19f614f15e0b900ae1595ee49f34526861ed551848f8a83c8746cf9b6e063c"
+  }
+]

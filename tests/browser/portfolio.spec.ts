@@ -22,17 +22,17 @@ test('nine icons replace one window; expand, restore, close, Escape and focus re
 });
 test('commerce filters, overview, result, process, AI workflow and independent detail scroll',async({page})=>{
   await page.goto('/#/e-commerce');await expect(page.locator('.project-card')).toHaveCount(2);
-  await page.getByRole('button',{name:'CONTENT',exact:true}).click();await expect(page.getByText('등록된 프로젝트가 없습니다.')).toBeVisible();
+  await page.getByRole('button',{name:'MARKETING',exact:true}).click();await expect(page.getByText('등록된 프로젝트가 없습니다.')).toBeVisible();
   await page.getByRole('button',{name:'ALL',exact:true}).click();await page.locator('.project-card').first().click();
   await expect(page).toHaveURL(/#\/project\/commerce-01$/);await expect(page.locator('.project-first-spread .project-info')).toBeVisible();
   const art=await page.locator('.project-first-spread .overview-art').boundingBox(),info=await page.locator('.project-info').boundingBox();
   expect(info!.x).toBeGreaterThan(art!.x+art!.width);
   await page.getByRole('button',{name:'이미지 3',exact:true}).click();await expect(page.getByRole('button',{name:'이미지 3',exact:true})).toHaveAttribute('aria-pressed','true');
   await page.getByRole('link',{name:'CASE STUDY 보기 ↗'}).click();await expect(page).toHaveURL(/\/result$/);
-  await page.getByRole('link',{name:'프로세스',exact:true}).click();await expect(page.getByRole('heading',{name:'시안 및 수정 과정',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'프로세스',exact:true}).click();await expect(page.getByRole('heading',{name:'광고로 확장한 메시지',exact:true})).toBeVisible();
   await page.getByRole('link',{name:'AI 활용 과정',exact:true}).click();await expect(page.getByRole('heading',{name:'AI 활용 과정',exact:true})).toBeVisible();
   await page.getByRole('link',{name:'결과물',exact:true}).click();await page.getByRole('link',{name:'상세페이지 전체 보기 ↗'}).click();
-  await expect(page.getByRole('img',{name:'상세페이지 이미지 영역 · 미등록'})).toBeVisible();await page.locator('.window-scroll').evaluate(el=>el.scrollTop=el.scrollHeight);
+  await expect(page.getByAltText('첫날밤 박스 전체 상세페이지')).toBeVisible();await expect.poll(()=>page.getByAltText('첫날밤 박스 전체 상세페이지').evaluate((n:HTMLImageElement)=>n.naturalHeight)).toBe(11858);await page.locator('.window-scroll').evaluate(el=>el.scrollTop=el.scrollHeight);
   expect(await page.evaluate(()=>window.scrollY)).toBe(0);expect(await page.locator('.window-scroll').evaluate(el=>el.scrollTop)).toBeGreaterThan(500);
   await page.reload();await expect(page.getByRole('heading',{name:'First Night Box',exact:true})).toBeVisible();
 });
@@ -42,18 +42,25 @@ test('advertising campaign, tabs and image expansion use the same window',async(
   await page.getByRole('link',{name:'광고 이미지 확대'}).click();await expect(page.getByRole('heading',{name:'Conversion / MAIN VISUAL'})).toBeVisible();await expect(page.getByRole('dialog')).toHaveCount(1);
   await page.getByRole('button',{name:'뒤로 가기'}).click();await page.getByRole('link',{name:'프로세스',exact:true}).click();await expect(page.getByRole('heading',{name:'기획 의도',exact:true})).toBeVisible();
 });
-test('unregistered imagery stays empty, SAVE SLOT shows its feed; everything loads locally',async({page})=>{
+test('new detail, ad formats and process artwork load; perfume is absent and existing content stays intact',async({page})=>{
   const requests:string[]=[];page.on('request',r=>{if(['image','media'].includes(r.resourceType()))requests.push(new URL(r.url()).pathname);});
   await page.goto('/');await page.evaluate(()=>document.fonts.ready);await expect(page.getByRole('heading',{name:'YUBIN LEE',exact:true})).toBeVisible();
   await expect(page.locator('.mobius')).toHaveCount(2);
-  for(const path of ['e-commerce','project/commerce-01/result','project/commerce-01/detail-page','advertising','project/film-01/result','last-rescue','profile']){
-    await page.goto('/#/'+path);await settle(page);await expect(page.locator('.window-scroll img:not(.profile-wordmark):not(.film-thumbnails img)')).toHaveCount(0);await expect(page.locator('video')).toHaveCount(0);
+  await page.goto('/#/project/commerce-02');await settle(page);await expect(page.getByRole('heading',{name:'Picnic Light Kit',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'이미지 3',exact:true}).click();await expect(page.getByAltText('Picnic Light Kit 이미지 3')).toHaveAttribute('src',/picnic-flatlay\.jpg$/);
+  await page.goto('/#/project/commerce-02/detail-page');await settle(page);await expect.poll(()=>page.getByAltText('피크닉 라이트 키트 전체 상세페이지').evaluate((n:HTMLImageElement)=>n.naturalHeight)).toBe(5280);
+  for(const path of ['advertising','project/advertising-02/result']){
+    await page.goto('/#/'+path);await settle(page);await expect(page.locator('.ad-art-grid img')).toHaveCount(3);
+    await expect.poll(()=>page.locator('.ad-art-grid img').evaluateAll(ns=>ns.every(n=>(n as HTMLImageElement).complete&&(n as HTMLImageElement).naturalWidth>0))).toBe(true);
+    expect(await page.locator('.ad-story img').evaluate((n:HTMLImageElement)=>[n.naturalWidth,n.naturalHeight])).toEqual([1080,1920]);
+    expect(await page.locator('.ad-banner img').evaluate((n:HTMLImageElement)=>[n.naturalWidth,n.naturalHeight])).toEqual([1200,628]);
   }
-  // (film thumbnails link to other films, so the Film 01 page may show Film 02's cover)
+  for(const path of ['project/commerce-02/process','project/commerce-02/ai-workflow','project/advertising-01/process','project/advertising-02/ai-workflow','process']){await page.goto('/#/'+path);await settle(page);await expect(page.locator('.window-scroll [data-project-placeholder]')).toHaveCount(0);expect(await page.locator('.window-scroll img').count()).toBeGreaterThan(0);}
   await page.goto('/#/save-slot');await settle(page);await expect(page.locator('.social-grid img')).toHaveCount(6);
   await page.locator('.social-grid img').last().scrollIntoViewIfNeeded();await page.waitForLoadState('networkidle');
   await page.goto('/#/films');await settle(page);await expect(page.locator('video source')).toHaveAttribute('src',/media\/films\/bonghwang\.mp4$/);
-  expect(requests.every(p=>p.includes('/assets/desktop/')||p.includes('/media/saveslot/')||p.includes('/media/films/'))).toBe(true);
+  await expect(page.locator('.film-thumbnails a')).toHaveCount(2);await expect(page.getByText('FILM 01',{exact:true})).toHaveCount(0);
+  expect(requests.every(p=>p.includes('/assets/desktop/')||p.includes('/media/saveslot/')||p.includes('/media/films/')||p.includes('/media/portfolio-visuals-v01/'))).toBe(true);
   const broken=await page.locator('img').evaluateAll(ns=>ns.filter(n=>!(n as HTMLImageElement).complete||(n as HTMLImageElement).naturalWidth===0).map(n=>n.getAttribute('src')));expect(broken).toEqual([]);
 });
 test('mobile and tablet layouts: all icons, full-screen content, focus trap, no overflow',async({page})=>{

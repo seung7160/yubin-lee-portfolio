@@ -267,3 +267,13 @@ img.account-avatar{object-fit:cover;border:1px solid var(--line)}
 .account-head h3 a:hover{text-decoration:underline}
 .account-stats dd{color:var(--ink)}
 @media(max-width:900px){.section-save-slot .social-grid{width:100%}}
+/* Real artwork keeps its native ratio inside the existing desktop slots. */
+.gallery.gallery-single{grid-template-columns:1fr}
+.overview-art>.media{aspect-ratio:1.33;overflow:hidden;background:var(--placeholder);display:grid;place-items:center}
+.overview-art>.media>img{width:100%;height:100%;object-fit:contain;min-height:0}
+.thumbnail-strip button{padding:0;overflow:hidden}
+.thumbnail-strip img{width:100%;height:100%;object-fit:cover}
+.case-first-spread .result-art img{max-height:480px;object-fit:contain;background:var(--placeholder)}
+.ad-main .media img,.ad-story .media img,.ad-banner .media img{width:100%;height:100%;object-fit:contain}
+.workflow .media img{aspect-ratio:1.6;object-fit:contain;background:var(--placeholder)}
+@media(max-width:900px){.overview-art>.media{aspect-ratio:1.2}.workflow .media img{aspect-ratio:1.6}}

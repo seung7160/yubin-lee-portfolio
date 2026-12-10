@@ -13,5 +13,8 @@ export type Project = {
   result: ContentBlock[]; process: ContentBlock[];
   aiWorkflow: ContentBlock[]; role?: string; period?: string; tools?: string[];
   facts?: [string, string][];
+  gallery?: ImageMedia[];
+  detail?: ImageMedia;
+  adFormats?: {story:ImageMedia;banner:ImageMedia};
 };
 export type Section = { id: SectionId; label: string; icon: string; eyebrow: string; intro: string };
