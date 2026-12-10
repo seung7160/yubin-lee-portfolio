@@ -1,0 +1,186 @@
+{
+  "newPhotos": "AI generated fictional product concept photography; prompts and correction history retained in local editable source folder.",
+  "firstNightSourceCredits": [
+    {
+      "slot": "window_bare",
+      "id": "photo-1757742690834-aa581b9f53b2",
+      "source": "https://images.unsplash.com/photo-1757742690834-aa581b9f53b2",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        2000,
+        1333
+      ]
+    },
+    {
+      "slot": "tools",
+      "id": "photo-1772338537689-056082f100a9",
+      "source": "https://images.unsplash.com/photo-1772338537689-056082f100a9",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        2000,
+        1125
+      ]
+    },
+    {
+      "slot": "box_open",
+      "id": "photo-1740842028123-56fd319de33a",
+      "source": "https://images.unsplash.com/photo-1740842028123-56fd319de33a",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        2000,
+        1500
+      ]
+    },
+    {
+      "slot": "c_lantern",
+      "id": "photo-1701003115218-70191645c0b7",
+      "source": "https://images.unsplash.com/photo-1701003115218-70191645c0b7",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        1200,
+        1800
+      ]
+    },
+    {
+      "slot": "c_strip",
+      "id": "photo-1637920951583-ff7221021e21",
+      "source": "https://images.unsplash.com/photo-1637920951583-ff7221021e21",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        1200,
+        800
+      ]
+    },
+    {
+      "slot": "c_blind",
+      "id": "photo-1735822083502-0c5fab870457",
+      "source": "https://images.unsplash.com/photo-1735822083502-0c5fab870457",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        1200,
+        800
+      ]
+    },
+    {
+      "slot": "c_tools",
+      "id": "photo-1739124794981-833209d1dcd8",
+      "source": "https://images.unsplash.com/photo-1739124794981-833209d1dcd8",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        1200,
+        1602
+      ]
+    },
+    {
+      "slot": "c_cable",
+      "id": "photo-1639675960002-2f414c58ed79",
+      "source": "https://images.unsplash.com/photo-1639675960002-2f414c58ed79",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        1200,
+        800
+      ]
+    },
+    {
+      "slot": "c_cutter",
+      "id": "photo-1760376789494-1fb4641cd596",
+      "source": "https://images.unsplash.com/photo-1760376789494-1fb4641cd596",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        1200,
+        800
+      ]
+    },
+    {
+      "slot": "c_wipes",
+      "id": "photo-1633265484557-e298493cb162",
+      "source": "https://images.unsplash.com/photo-1633265484557-e298493cb162",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        1200,
+        801
+      ]
+    },
+    {
+      "slot": "c_bags",
+      "id": "photo-1611830696076-462acd8aa9e9",
+      "source": "https://images.unsplash.com/photo-1611830696076-462acd8aa9e9",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        1200,
+        800
+      ]
+    },
+    {
+      "slot": "c_slippers",
+      "id": "photo-1584383009962-78009d518e27",
+      "source": "https://images.unsplash.com/photo-1584383009962-78009d518e27",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        1200,
+        1800
+      ]
+    },
+    {
+      "slot": "hero",
+      "id": "photo-1730154838368-c37b1fdebcf6",
+      "source": "https://images.unsplash.com/photo-1730154838368-c37b1fdebcf6",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        2000,
+        1325
+      ]
+    },
+    {
+      "slot": "dark_room",
+      "id": "photo-1541194577687-8c63bf9e7ee3",
+      "source": "https://images.unsplash.com/photo-1541194577687-8c63bf9e7ee3",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        2000,
+        1335
+      ]
+    },
+    {
+      "slot": "lantern_use",
+      "id": "photo-1701003115218-70191645c0b7",
+      "source": "https://images.unsplash.com/photo-1701003115218-70191645c0b7",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        2000,
+        3000
+      ]
+    },
+    {
+      "slot": "window_blind",
+      "id": "photo-1602612996819-3cd306f68b4e",
+      "source": "https://images.unsplash.com/photo-1602612996819-3cd306f68b4e",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        2000,
+        2000
+      ]
+    },
+    {
+      "slot": "charging",
+      "id": "photo-1585577517704-f3d6f8023665",
+      "source": "https://images.unsplash.com/photo-1585577517704-f3d6f8023665",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        2000,
+        1333
+      ]
+    },
+    {
+      "slot": "gift",
+      "id": "photo-1699788201352-c700fd34a38c",
+      "source": "https://images.unsplash.com/photo-1699788201352-c700fd34a38c",
+      "license": "Unsplash License (free, commercial use, no attribution required)",
+      "size": [
+        2000,
+        1333
+      ]
+    }
+  ],
+  "artwork": "New personal concept artwork; no real client, launch, sales or advertising performance claimed."
+}
