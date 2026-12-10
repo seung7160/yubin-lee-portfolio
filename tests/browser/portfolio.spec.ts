@@ -47,8 +47,15 @@ test('new detail, ad formats and process artwork load; perfume is absent and exi
   await page.goto('/');await page.evaluate(()=>document.fonts.ready);await expect(page.getByRole('heading',{name:'YUBIN LEE',exact:true})).toBeVisible();
   await expect(page.locator('.mobius')).toHaveCount(2);
   await page.goto('/#/project/commerce-02');await settle(page);await expect(page.getByRole('heading',{name:'Picnic Light Kit',exact:true})).toBeVisible();
+  await expect(page.locator('.thumbnail-strip button')).toHaveCount(11);
+  expect(await page.locator('.thumbnail-strip img').evaluateAll(ns=>new Set(ns.map(n=>n.getAttribute('src'))).size)).toBe(11);
   await page.getByRole('button',{name:'이미지 3',exact:true}).click();await expect(page.getByAltText('Picnic Light Kit 이미지 3')).toHaveAttribute('src',/picnic-flatlay\.jpg$/);
-  await page.goto('/#/project/commerce-02/detail-page');await settle(page);await expect.poll(()=>page.getByAltText('피크닉 라이트 키트 전체 상세페이지').evaluate((n:HTMLImageElement)=>n.naturalHeight)).toBe(5280);
+  await page.getByRole('button',{name:'이미지 11',exact:true}).click();await expect(page.getByAltText('Picnic Light Kit 이미지 11')).toHaveAttribute('src',/picnic-band-card\.jpg$/);
+  expect(await page.locator('.thumbnail-strip').evaluate(n=>n.scrollLeft)).toBeGreaterThan(0);
+  expect(await page.locator('.window-scroll').evaluate(n=>n.scrollWidth-n.clientWidth)).toBeLessThanOrEqual(1);
+  await page.goto('/#/project/commerce-02/detail-page');await settle(page);await expect.poll(()=>page.getByAltText('피크닉 라이트 키트 전체 상세페이지').evaluate((n:HTMLImageElement)=>n.naturalHeight)).toBe(9800);
+  await page.locator('.window-scroll').evaluate(n=>n.scrollTop=n.scrollHeight);expect(await page.locator('.window-scroll').evaluate(n=>n.scrollTop)).toBeGreaterThan(500);expect(await page.evaluate(()=>window.scrollY)).toBe(0);
+  await page.goto('/#/project/commerce-02/process');await settle(page);await expect(page.getByRole('heading',{name:'가격 책정 근거',exact:true})).toBeVisible();await expect(page.getByText(/실제 판매 중인 유사 제품의 판매가를 참고해 가격을 책정했습니다/)).toContainText('24,900원');
   for(const path of ['advertising','project/advertising-02/result']){
     await page.goto('/#/'+path);await settle(page);await expect(page.locator('.ad-art-grid img')).toHaveCount(3);
     await expect.poll(()=>page.locator('.ad-art-grid img').evaluateAll(ns=>ns.every(n=>(n as HTMLImageElement).complete&&(n as HTMLImageElement).naturalWidth>0))).toBe(true);
@@ -60,7 +67,7 @@ test('new detail, ad formats and process artwork load; perfume is absent and exi
   await page.locator('.social-grid img').last().scrollIntoViewIfNeeded();await page.waitForLoadState('networkidle');
   await page.goto('/#/films');await settle(page);await expect(page.locator('video source')).toHaveAttribute('src',/media\/films\/bonghwang\.mp4$/);
   await expect(page.locator('.film-thumbnails a')).toHaveCount(2);await expect(page.getByText('FILM 01',{exact:true})).toHaveCount(0);
-  expect(requests.every(p=>p.includes('/assets/desktop/')||p.includes('/media/saveslot/')||p.includes('/media/films/')||p.includes('/media/portfolio-visuals-v01/'))).toBe(true);
+  expect(requests.every(p=>p.includes('/assets/desktop/')||p.includes('/media/saveslot/')||p.includes('/media/films/')||p.includes('/media/portfolio-visuals-v01/')||p.includes('/media/picnic-expansion-v02/'))).toBe(true);
   const broken=await page.locator('img').evaluateAll(ns=>ns.filter(n=>!(n as HTMLImageElement).complete||(n as HTMLImageElement).naturalWidth===0).map(n=>n.getAttribute('src')));expect(broken).toEqual([]);
 });
 test('mobile and tablet layouts: all icons, full-screen content, focus trap, no overflow',async({page})=>{
@@ -72,6 +79,7 @@ test('mobile and tablet layouts: all icons, full-screen content, focus trap, no 
     expect((await page.getByRole('dialog').boundingBox())!.width).toBeGreaterThan(size.width-24);
     await page.getByRole('button',{name:'창 닫기'}).focus();await page.keyboard.press('Tab');await expect(page.getByRole('button',{name:'이미지 1',exact:true})).toBeFocused();
     await page.getByRole('button',{name:'창 닫기'}).focus();await page.keyboard.press('Shift+Tab');await expect(page.getByRole('button',{name:'뒤로 가기'})).toBeFocused();await page.keyboard.press('Shift+Tab');await expect(page.getByRole('link',{name:'CASE STUDY 보기 ↗'})).toBeFocused();
+    await page.goto('/#/project/commerce-02');await settle(page);await page.getByRole('button',{name:'이미지 11',exact:true}).click();await expect(page.getByAltText('Picnic Light Kit 이미지 11')).toHaveAttribute('src',/picnic-band-card\.jpg$/);expect(await page.locator('.window-scroll').evaluate(n=>n.scrollWidth<=n.clientWidth)).toBe(true);
   }
 });
 test('reduced motion, invalid links, reload and local desktop captures',async({page})=>{

@@ -1,0 +1,107 @@
+[
+  {
+    "file": "picnic-full-kit.jpg",
+    "width": 1280,
+    "height": 853,
+    "bytes": 219193,
+    "sha256": "d5378953d5be87edf67b5929247299eafa052756d1bdb4a91fbc5d90d3e0aa6e"
+  },
+  {
+    "file": "picnic-hero.jpg",
+    "width": 1280,
+    "height": 853,
+    "bytes": 331879,
+    "sha256": "e133acb7c3665e6304430affa85bf6ad50e81be4655c02aadcc93bfbf7504e8a"
+  },
+  {
+    "file": "picnic-flatlay.jpg",
+    "width": 1280,
+    "height": 853,
+    "bytes": 295579,
+    "sha256": "247418691cb274598462ac47a7d629f57baa83865eddc97d5bf3397dfc4dad4a"
+  },
+  {
+    "file": "picnic-bag-packshot.jpg",
+    "width": 1280,
+    "height": 853,
+    "bytes": 202376,
+    "sha256": "cc175da2c0f3f57ce0cce8799d49c2d113a16536f5f8ea5e731aeff651e99be3"
+  },
+  {
+    "file": "picnic-bag-interior.jpg",
+    "width": 1280,
+    "height": 853,
+    "bytes": 333242,
+    "sha256": "b5401f4de5bc9afffb27f50fe526bf2545774c38763ae32e8243b213fa3f45fd"
+  },
+  {
+    "file": "picnic-mat-open.jpg",
+    "width": 1280,
+    "height": 853,
+    "bytes": 557957,
+    "sha256": "156e51b02c66ad6c8c706e163ed1669c8db93a646860a31bbc40f59450883fee"
+  },
+  {
+    "file": "picnic-packed.jpg",
+    "width": 1280,
+    "height": 853,
+    "bytes": 313722,
+    "sha256": "fd550e98a41a2375f1a94f4ec1783a562b7d3ef57b424d3476a8240952e4a920"
+  },
+  {
+    "file": "picnic-texture.jpg",
+    "width": 1280,
+    "height": 853,
+    "bytes": 416955,
+    "sha256": "70720c3d06cb1067bb7cfa1586328cf1e394952dbd43f9d68ec660db231f9086"
+  },
+  {
+    "file": "picnic-in-use.jpg",
+    "width": 1280,
+    "height": 853,
+    "bytes": 454617,
+    "sha256": "74ead0a15e1e9b62d5397feb7e92b73b10d15385e2e524a84b2149190455b310"
+  },
+  {
+    "file": "picnic-lantern-evening.jpg",
+    "width": 1280,
+    "height": 853,
+    "bytes": 210187,
+    "sha256": "e0971f385e09dff2f3587be28b0e358034262153382bbc94e599db7f03316303"
+  },
+  {
+    "file": "picnic-band-card.jpg",
+    "width": 1280,
+    "height": 853,
+    "bytes": 213927,
+    "sha256": "9eb71bceda26aaf1db5c8f4303c6ab4411753fb610171a64c5d21f3ec9586578"
+  },
+  {
+    "file": "picnic-cover-v02.jpg",
+    "width": 1080,
+    "height": 1350,
+    "bytes": 212135,
+    "sha256": "44feb3804053c0cba3e3b6a31e4baed545be072c63fae94d98cedddbb1d44efb"
+  },
+  {
+    "file": "picnic-detail-v02.jpg",
+    "width": 860,
+    "height": 9800,
+    "bytes": 1687252,
+    "sha256": "a4d25d13f1ec6a9357d2fc420e3488855d6b2aea4c74d00f8ca6a9a78c7ce556"
+  },
+  {
+    "file": "picnic-process-v02.jpg",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 253957,
+    "sha256": "ca79c54a86ec264138eeebdbb9ff9fa26165cdc9eda5719a36f58267aa7f36c4"
+  },
+  {
+    "file": "picnic-ai-workflow-v02.jpg",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 262531,
+    "sha256": "7d32d049be79ecc60b38897b78638ab7f1c01e902e779eb0b0a14325b70fef43"
+  }
+]

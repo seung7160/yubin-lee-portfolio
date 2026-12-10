@@ -17,7 +17,7 @@ const aiWorkflow:ContentBlock[]=[{kind:'text',heading:'AI 활용 과정',body:'�
 function draft(id:string,section:Project['section'],title:string,subtitle:string,type:string):Project{return{id,section,title,subtitle,type,cover:blank(title+' 대표 이미지'),lead:blank(title+' 결과물'),overview:subtitle,scope:['AI','DESIGN'],result:[{kind:'gallery',heading:'최종 결과물',items:[blank(title+' 결과물 01'),blank(title+' 결과물 02')]}],process,aiWorkflow};}
 export const projects:Project[]=[
 {...draft('commerce-01','e-commerce','First Night Box','첫날밤 박스 · 이사 첫날밤을 위한 생활용품 세트 · 가상 상품 기획','PRODUCT DETAIL'),role:'상품 기획 · 가격 설계 · 상세페이지',period:'2026.11',tools:['Illustrator','Excel','AI'],overview:'이사 첫날밤이라는 한 장면을 중심으로 생활용품을 구성한 가상 상품입니다. 상품 기획과 가격 설계를 상세페이지의 정보 흐름으로 연결합니다.',...createdVisuals.firstNight},
-{...draft('commerce-02','e-commerce','Picnic Light Kit','피크닉 라이트 키트 · AI 상품 이미지와 세로형 상세페이지 · 개인 컨셉 작업','PRODUCT DETAIL'),...createdVisuals.picnic},
+{...draft('commerce-02','e-commerce','Picnic Light Kit','퇴근 피크닉 원백 · AI 상품 이미지 11컷과 상세페이지 · 개인 컨셉 작업','PRODUCT DETAIL'),...createdVisuals.picnic},
 {...draft('advertising-01','advertising','Awareness','첫날밤 박스 · 이사 상황에 공감하는 인지도용 광고','CAMPAIGN 01'),overview:'브랜드 인지 및 관심 유도',...createdVisuals.awareness},
 {...draft('advertising-02','advertising','Conversion','첫날밤 박스 · 구성과 가격 기획안을 강조한 전환용 광고','CAMPAIGN 02'),overview:'상품 구성 확인 및 행동 유도',...createdVisuals.conversion},
 {...draft('film-02','films','AI 활용 영상','금동 봉황모양 꾸미개 · 고구려 유물을 소재로 한 AI 영상','FILM 02'),

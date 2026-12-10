@@ -39,7 +39,7 @@ npm run test:e2e
 
 ## 제작한 작품 이미지
 
-빈 이미지 영역을 실제 제작물로 연결했습니다. Project 02는 Picnic Light Kit 개인 컨셉 작업이며, AI 상품 사진 2컷과 대표 이미지, 860×5280px 상세페이지를 제작했습니다. First Night Box 광고는 인지도용·전환용 각각 피드(1080×1350), 스토리(1080×1920), 배너(1200×628)로 전개했습니다. 실제 시안과 AI 수정 전후를 담은 과정 보드 4장도 연결했습니다.
+빈 이미지 영역을 실제 제작물로 연결했습니다. Project 02는 Picnic Light Kit / 퇴근 피크닉 원백 개인 컨셉 작업입니다. AI 상품 사진 11컷(기존 2컷 + 신규 9컷), 대표 이미지, 860×9800px 상세페이지를 연결했습니다. 제공 원가표의 보냉백·돗자리·미니 랜턴·향 밴드와 안내 카드, 기획 가격 24,900원을 반영했습니다. 가격은 실제 판매 중인 유사 제품의 판매가를 참고해 책정했으며, 비교 가격과 추정 원가는 구분했습니다. First Night Box 광고는 인지도용·전환용 각각 피드(1080×1350), 스토리(1080×1920), 배너(1200×628)로 전개했습니다. 실제 시안과 AI 수정 전후를 담은 과정 보드 4장도 연결했습니다.
 
 향수에 해당하는 FILM 01은 제외했습니다. 기존 FILM 02·03, SAVE SLOT, 사용자 제공 프로필 정보는 유지했습니다. 이력서 PDF와 LAST RESCUE 게임 빌드는 미등록 상태입니다. 신규 상품과 광고는 개인 컨셉 작업이며 실판매·고객 의뢰·광고 집행 성과를 주장하지 않습니다.
 
@@ -54,6 +54,7 @@ npm run test:e2e
 - `src/styles.css`: 색상과 PC·모바일 스타일.
 - `public/assets/desktop/`: 이번 원본 디자인에서 사용한 브랜딩 에셋만 포함.
 - `public/media/portfolio-visuals-v01/`: 작품 JPG 18개, 출처와 파일 검증 정보. 이 중 첫날밤 박스 대표·전체 상세페이지 2개는 제공 원본입니다.
+- `public/media/picnic-expansion-v02/`: 피크닉 사진 11개와 신규 레이아웃 4개, 파일 검증 정보, `PRICE_REFERENCES.md`의 가격 비교 근거. 사진은 순서대로 `src/data/visuals.ts`의 `picnicPhotos`에서 관리합니다. 5개 이상은 썸네일이 가로로 스크롤됩니다.
 
 사진을 추가할 때 `ImageMedia.src`에 `assets/projects/...`처럼 public 기준 경로를 넣습니다. 값이 없으면 빈 영역을 유지합니다. 영상은 `VideoMedia.src`에 로컬 경로나 외부 https URL을 넣고 필요하면 `poster`, `captions`, `mimeType`을 지정합니다. 소스가 등록되어야 native video가 생성됩니다. 외부 링크는 http(s), mailto, tel만 허용합니다.
 
@@ -70,6 +71,7 @@ npm run test:e2e
 - 이미지 제작 검수: `docs/VISUALS_VERIFICATION.md`
 - 초기 구조 검수 기록: `VERIFICATION.md`
 - 신규 이미지 편집 원본·PNG·실제 생성 프롬프트: `assets/production_images/portfolio-visuals-v01/`
+- 피크닉 확장본 PNG·SVG·Illustrator AI·프롬프트: `assets/production_images/picnic-expansion-v02/` (기존 v01 보존)
 
 기존 public의 이전 그래픽 파일은 보존했으며 현재 화면에서 사용하지 않습니다. 원본 AI·Blender·개인 텍스트 JSON은 public에 복사하지 않았습니다. 본문은 로컬 Pretendard를 우선 사용하고, 미설치 환경은 포함된 Inter / Noto Sans KR로 표시합니다. Acumin 원본 폰트는 배포 파일에 포함하지 않았고 워드마크는 윤곽선 SVG입니다.
 
