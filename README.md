@@ -32,21 +32,26 @@ npm run test:e2e
 - 아이콘 한 번 클릭으로 창을 열고, 다른 아이콘을 클릭하면 같은 창의 내용이 바뀝니다.
 - 닫기, 확대·복원, ESC 닫기, 독립 스크롤, 전환 모션과 동작 줄이기를 지원합니다.
 - 모바일·태블릿은 화면을 채우는 콘텐츠 창과 3열 홈 아이콘을 사용합니다.
+- PC 창은 왼쪽 아이콘을 남기고 화면을 넓게 사용합니다(기본 여백: 위 32px·오른쪽 28px·아래 28px·왼쪽 164px). 본문 16px, 보조 정보 12~15px이며 긴 내용을 창 높이에 맞춰 자동 축소하지 않습니다. 창 내부에서 스크롤합니다.
 - E-commerce 필터 → 프로젝트 개요 → Result / Process / AI Workflow → 긴 상세페이지.
 - Advertising 캠페인 2개, 결과·과정·AI 탭과 동일 창의 확대 화면.
 - Films, SAVE SLOT, LAST RESCUE, Profile, Process, Resume, Contact 전용 레이아웃.
-- LAST RESCUE의 게임 화면은 미등록 상태입니다. 실제 실행 게임을 추가하지 않았습니다.
+- Process는 SAVE SLOT의 실제 자료 검증 → Figma 편집 → FFmpeg 합성·검수 사례입니다. 실제 편집 오버레이와 완성 MP4를 표시합니다.
+- Contact의 Instagram · SAVE SLOT 채널을 연결했습니다.
+- LAST RESCUE는 실제 개발 화면과 기존 Render 게임 서버로 연결합니다. 새 탭에서 로그인 후 게임을 실행하며, 포트폴리오에 게임 서버·DB·계정 정보를 복사하지 않습니다. 출처·라이선스 페이지도 연결했습니다.
 
 ## 제작한 작품 이미지
 
 빈 이미지 영역을 실제 제작물로 연결했습니다. Project 02는 Picnic Light Kit / 퇴근 피크닉 원백 개인 컨셉 작업입니다. AI 상품 사진 11컷(기존 2컷 + 신규 9컷), 대표 이미지, 860×9800px 상세페이지를 연결했습니다. 제공 원가표의 보냉백·돗자리·미니 랜턴·향 밴드와 안내 카드, 기획 가격 24,900원을 반영했습니다. 가격은 실제 판매 중인 유사 제품의 판매가를 참고해 책정했으며, 비교 가격과 추정 원가는 구분했습니다. First Night Box 광고는 인지도용·전환용 각각 피드(1080×1350), 스토리(1080×1920), 배너(1200×628)로 전개했습니다. 실제 시안과 AI 수정 전후를 담은 과정 보드 4장도 연결했습니다.
 
-향수에 해당하는 FILM 01은 제외했습니다. 기존 FILM 02·03, SAVE SLOT, 사용자 제공 프로필 정보는 유지했습니다. 이력서 PDF와 LAST RESCUE 게임 빌드는 미등록 상태입니다. 신규 상품과 광고는 개인 컨셉 작업이며 실판매·고객 의뢰·광고 집행 성과를 주장하지 않습니다.
+향수에 해당하는 FILM 01은 제외했습니다. 기존 FILM 02·03, SAVE SLOT, 사용자 제공 프로필 정보는 유지했습니다. 이력서 PDF와 프로필 사진은 미등록 상태입니다. 신규 상품과 광고는 개인 컨셉 작업이며 실판매·고객 의뢰·광고 집행 성과를 주장하지 않습니다.
 
 ## 콘텐츠 수정
 
 - `src/data/portfolio.ts`: 아이콘 순서, 소개, 프로젝트 제목·설명, 공개 연락처와 이력서.
 - `src/data/visuals.ts`: 신규 이미지, 갤러리, 상세페이지, 광고 규격과 실제 제작 과정.
+- `src/data/saveslot.ts`: SAVE SLOT Process의 소개·단계·실제 이미지와 영상.
+- `src/data/lastRescue.ts`: LAST RESCUE 실행 주소·개발 화면·조작법·소개.
 - `src/types.ts`: 이미지, 영상, 텍스트, 갤러리, 링크 블록의 타입.
 - `src/components/Content.tsx`: 섹션별 레이아웃과 프로젝트 상세.
 - `src/components/Media.tsx`: 미등록 상태, 이미지, native video와 파일 오류 표시.
@@ -69,6 +74,7 @@ npm run test:e2e
 - 수정 전 코드 보관: `.local/before-source-desktop-20261202/`
 - 이번 검수 캡처: `.local/source-*.png`
 - 이미지 제작 검수: `docs/VISUALS_VERIFICATION.md`
+- 창 크기·가독성·연결 검수: `docs/READABILITY_AND_CONNECTIONS.md`
 - 초기 구조 검수 기록: `VERIFICATION.md`
 - 신규 이미지 편집 원본·PNG·실제 생성 프롬프트: `assets/production_images/portfolio-visuals-v01/`
 - 피크닉 확장본 PNG·SVG·Illustrator AI·프롬프트: `assets/production_images/picnic-expansion-v02/` (기존 v01 보존)

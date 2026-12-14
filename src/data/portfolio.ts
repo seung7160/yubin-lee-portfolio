@@ -1,6 +1,6 @@
 import type { ContentBlock, ImageMedia, Project, Section } from '../types';
 import {createdVisuals} from './visuals';
-export const identity={name:'YUBIN LEE',role:'AI CONTENT MARKETING DESIGNER',profileHeading:'기획에서 제작까지, 아이디어를 직접 구현하는 디자이너 이유빈입니다.',profileIntro:['그래픽 디자인, 영상 제작, 콘텐츠 기획을 기반으로 생성형 AI와 코딩을 활용해 표현의 범위를 확장하고 있습니다.','새로운 기술을 단순히 사용하는 것에 그치지 않고, 목적에 맞는 제작 방식을 탐색하고 실질적인 결과물로 연결하는 것을 중요하게 생각합니다.'],philosophy:'하나의 아이디어는 또 다른 아이디어의 시작이 됩니다. 기획과 제작, 실험과 개선을 반복하며 새로운 가능성을 발견합니다.',info:[{label:'Birth',value:'2002. 05. 14'},{label:'Location',value:'Paju, Korea'},{label:'Education',value:'인덕대학교 멀티미디어디자인 (졸업 예정)'},{label:'Contact',value:'saveslot0620@gmail.com'}],skills:['Ae','Pr','Ps','Ai','Blender','AI Workflow'],interests:['Generative AI','Game','Motion','Branding'],resume:{url:null as string|null},contact:{email:'saveslot0620@gmail.com' as string|null,links:[] as {label:string;href:string}[]}};
+export const identity={name:'YUBIN LEE',role:'AI CONTENT MARKETING DESIGNER',profileHeading:'기획에서 제작까지, 아이디어를 직접 구현하는 디자이너 이유빈입니다.',profileIntro:['그래픽 디자인, 영상 제작, 콘텐츠 기획을 기반으로 생성형 AI와 코딩을 활용해 표현의 범위를 확장하고 있습니다.','새로운 기술을 단순히 사용하는 것에 그치지 않고, 목적에 맞는 제작 방식을 탐색하고 실질적인 결과물로 연결하는 것을 중요하게 생각합니다.'],philosophy:'하나의 아이디어는 또 다른 아이디어의 시작이 됩니다. 기획과 제작, 실험과 개선을 반복하며 새로운 가능성을 발견합니다.',info:[{label:'Birth',value:'2002. 05. 14'},{label:'Location',value:'Paju, Korea'},{label:'Education',value:'인덕대학교 멀티미디어디자인 (졸업 예정)'},{label:'Contact',value:'saveslot0620@gmail.com'}],skills:['Ae','Pr','Ps','Ai','Blender','AI Workflow'],interests:['Generative AI','Game','Motion','Branding'],resume:{url:null as string|null},contact:{email:'saveslot0620@gmail.com' as string|null,links:[{label:'Instagram · SAVE SLOT',href:'https://www.instagram.com/saveslot0_0/'}] as {label:string;href:string}[]}};
 export const sections:Section[]=[
 {id:'profile',label:'Profile',icon:'profile',eyebrow:'ABOUT',intro:'기획에서 제작까지.'},
 {id:'e-commerce',label:'E-commerce',icon:'ecommerce',eyebrow:'SELECTED WORK',intro:'상품과 사람을 연결하는 디자인.'},
@@ -8,7 +8,7 @@ export const sections:Section[]=[
 {id:'films',label:'Films',icon:'films',eyebrow:'MOVING IMAGE',intro:'아이디어가 움직이는 장면들.'},
 {id:'save-slot',label:'SAVE SLOT',icon:'saveslot',eyebrow:'INSTAGRAM · GAME CURATION',intro:'게임 큐레이션 인스타그램 계정.'},
 {id:'last-rescue',label:'LAST RESCUE',icon:'lastrescue',eyebrow:'POKÉMON FAN GAME',intro:'직접 만든 포켓몬 팬 게임.'},
-{id:'process',label:'Process',icon:'process',eyebrow:'HOW I WORK',intro:'Structure, Execution, Refinement.'},
+{id:'process',label:'Process',icon:'process',eyebrow:'SAVE SLOT / CONTENT WORKFLOW',intro:'게임 큐레이션 콘텐츠를 만드는 과정.'},
 {id:'resume',label:'Resume',icon:'resume',eyebrow:'BACKGROUND',intro:'경험과 역량.'},
 {id:'contact',label:'Contact',icon:'contact',eyebrow:'LET’S CONNECT',intro:'다음 이야기를 함께.'}];
 const blank=(alt:string,layout?:ImageMedia['layout']):ImageMedia=>({kind:'image',alt,layout});

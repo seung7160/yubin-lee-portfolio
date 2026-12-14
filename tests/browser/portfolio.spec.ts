@@ -67,7 +67,7 @@ test('new detail, ad formats and process artwork load; perfume is absent and exi
   await page.locator('.social-grid img').last().scrollIntoViewIfNeeded();await page.waitForLoadState('networkidle');
   await page.goto('/#/films');await settle(page);await expect(page.locator('video source')).toHaveAttribute('src',/media\/films\/bonghwang\.mp4$/);
   await expect(page.locator('.film-thumbnails a')).toHaveCount(2);await expect(page.getByText('FILM 01',{exact:true})).toHaveCount(0);
-  expect(requests.every(p=>p.includes('/assets/desktop/')||p.includes('/media/saveslot/')||p.includes('/media/films/')||p.includes('/media/portfolio-visuals-v01/')||p.includes('/media/picnic-expansion-v02/'))).toBe(true);
+  expect(requests.every(p=>p.includes('/assets/desktop/')||p.includes('/media/saveslot/')||p.includes('/media/films/')||p.includes('/media/portfolio-visuals-v01/')||p.includes('/media/picnic-expansion-v02/')||p.includes('/media/saveslot-process-v01/')||p.includes('/media/last-rescue-v01/'))).toBe(true);
   const broken=await page.locator('img').evaluateAll(ns=>ns.filter(n=>!(n as HTMLImageElement).complete||(n as HTMLImageElement).naturalWidth===0).map(n=>n.getAttribute('src')));expect(broken).toEqual([]);
 });
 test('mobile and tablet layouts: all icons, full-screen content, focus trap, no overflow',async({page})=>{
@@ -91,4 +91,23 @@ test('reduced motion, invalid links, reload and local desktop captures',async({p
   await page.goto('/#/profile');await settle(page);await page.screenshot({path:'.local/source-mobile-profile.png'});
   await page.goto('/#/project/commerce-01/result');await settle(page);await page.screenshot({path:'.local/source-mobile-project.png'});
   await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('large readable windows, real SAVE SLOT process and connected game/channel',async({page})=>{
+  for(const size of [{width:1907,height:918},{width:1366,height:657}]){
+    await page.setViewportSize(size);await page.goto('/#/project/commerce-02/process');await settle(page);
+    const bounds=(await page.getByRole('dialog').boundingBox())!;
+    expect(bounds.x).toBeGreaterThanOrEqual(136);expect(bounds.y).toBeGreaterThanOrEqual(24);
+    expect(bounds.width).toBeGreaterThan(size.width*.8);expect(bounds.height).toBeGreaterThan(size.height*.85);
+    expect(size.width-bounds.x-bounds.width).toBeGreaterThanOrEqual(20);expect(size.height-bounds.y-bounds.height).toBeGreaterThanOrEqual(20);
+    expect(await page.locator('.text-block p').first().evaluate(n=>parseFloat(getComputedStyle(n).fontSize))).toBeGreaterThanOrEqual(16);
+    expect(await page.locator('.project-tabs a').first().evaluate(n=>parseFloat(getComputedStyle(n).fontSize))).toBeGreaterThanOrEqual(14);
+    expect(await page.locator('.window-page').evaluate(n=>Number(getComputedStyle(n).zoom))).toBe(1);
+    await expect(page.getByRole('link',{name:'Profile 열기',exact:true})).toBeInViewport();
+  }
+  await page.goto('/#/contact');await settle(page);await expect(page.getByRole('link',{name:'Instagram · SAVE SLOT'})).toHaveAttribute('href','https://www.instagram.com/saveslot0_0/');await expect(page.getByText('채널 등록 예정')).toHaveCount(0);
+  await page.goto('/#/process');await settle(page);await expect(page.getByRole('heading',{name:'무료 멀티게임 모음.zip'})).toBeVisible();await expect(page.locator('.saveslot-process .workflow>section')).toHaveCount(3);await expect(page.locator('.process-overlay img')).toHaveAttribute('src',/saveslot-process-v01\/final-poster\.jpg$/);await expect(page.getByRole('link',{name:'분리한 오버레이 보기 ↗'})).toHaveAttribute('href',/saveslot-process-v01\/figma-overlay\.png$/);
+  const video=page.locator('.saveslot-process video');await video.scrollIntoViewIfNeeded();await expect.poll(()=>video.evaluate((n:HTMLVideoElement)=>Number.isFinite(n.duration)&&n.duration>5&&n.duration<7)).toBe(true);await video.evaluate((n:HTMLVideoElement)=>{n.muted=true;return n.play()});await expect.poll(()=>video.evaluate((n:HTMLVideoElement)=>n.currentTime)).toBeGreaterThan(.1);await video.evaluate((n:HTMLVideoElement)=>n.pause());
+  await page.goto('/#/last-rescue');await settle(page);await expect(page.getByRole('link',{name:'게임 열기 ↗'})).toHaveAttribute('href','https://last-rescue-private-seung27160.onrender.com/');await expect(page.locator('.game-preview img')).toHaveAttribute('src',/last-rescue-v01\/departure\.jpg$/);await expect(page.getByText('게임 빌드 등록 예정')).toHaveCount(0);
+  const credits=await page.request.get('/media/last-rescue-v01/credits.html');expect(credits.ok()).toBe(true);expect(await credits.text()).toContain('AGPL-3.0');expect(await credits.text()).toContain('SpriteCollab');
 });

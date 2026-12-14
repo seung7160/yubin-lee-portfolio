@@ -69,5 +69,3 @@ export const createdVisuals={
     facts:[['프로젝트명','First Night Box / Conversion'],['광고 목적','구성 확인을 유도하는 가상 상품 광고 시안'],['가정 타깃','이사 당일 필요한 생활용품을 찾는 사람'],['핵심 메시지','하나씩 찾지 말고, 한 번에 꺼내세요.'],['제작 의도','9종 구성과 제공된 가격 기획안, CTA의 읽는 순서를 설계'],['사용 도구','Image generation · SVG · Illustrator']],
   },
 } satisfies Record<string,Partial<Project>>;
-
-export const workflowImages=[picnicProcess,aiPicnic,adProcess];
