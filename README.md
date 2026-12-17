@@ -11,7 +11,7 @@ npm run dev -- --port 5174
 ```
 
 개발 서버: http://127.0.0.1:5174/
-기본 `npm run dev`는 5173을 사용합니다. 이미 사용 중이면 위처럼 5174를 지정합니다. 현재 작업 환경에는 의존성이 설치되어 있습니다.
+공개 체험의 로컬 임베드는 5174 포트에서 동작합니다. 현재 작업 환경에는 의존성이 설치되어 있습니다.
 
 ```powershell
 npm test
@@ -38,7 +38,7 @@ npm run test:e2e
 - Films, SAVE SLOT, LAST RESCUE, Profile, Process, Resume, Contact 전용 레이아웃.
 - Process는 SAVE SLOT의 실제 자료 검증 → Figma 편집 → FFmpeg 합성·검수 사례입니다. 실제 편집 오버레이와 완성 MP4를 표시합니다.
 - Contact의 Instagram · SAVE SLOT 채널을 연결했습니다.
-- LAST RESCUE는 실제 개발 화면과 기존 Render 게임 서버로 연결합니다. 새 탭에서 로그인 후 게임을 실행하며, 포트폴리오에 게임 서버·DB·계정 정보를 복사하지 않습니다. 출처·라이선스 페이지도 연결했습니다.
+- LAST RESCUE를 열면 창 안에 실제 게임이 바로 표시됩니다. 로그인 없는 공개 체험으로 방을 만들거나 참가하며, 게임 화면 전체를 창 높이에 맞춰 표시합니다. 소개·조작법·출처는 ‘프로젝트 정보’에서 확인하고 게임으로 돌아올 수 있습니다. 체험 진행은 현재 서버 세션에서만 유지되며 계정 저장 기능은 사용하지 않습니다.
 
 ## 제작한 작품 이미지
 
@@ -51,7 +51,8 @@ npm run test:e2e
 - `src/data/portfolio.ts`: 아이콘 순서, 소개, 프로젝트 제목·설명, 공개 연락처와 이력서.
 - `src/data/visuals.ts`: 신규 이미지, 갤러리, 상세페이지, 광고 규격과 실제 제작 과정.
 - `src/data/saveslot.ts`: SAVE SLOT Process의 소개·단계·실제 이미지와 영상.
-- `src/data/lastRescue.ts`: LAST RESCUE 실행 주소·개발 화면·조작법·소개.
+- `src/data/lastRescue.ts`: LAST RESCUE 실행 주소·조작법·소개.
+- `src/components/LastRescueGame.tsx`: 게임 iframe, 로딩 표시, 진행을 유지하는 프로젝트 정보 패널. 로컬 게임 서버를 연결할 때만 `VITE_LAST_RESCUE_PLAY_URL`로 실행 주소를 바꿉니다.
 - `src/types.ts`: 이미지, 영상, 텍스트, 갤러리, 링크 블록의 타입.
 - `src/components/Content.tsx`: 섹션별 레이아웃과 프로젝트 상세.
 - `src/components/Media.tsx`: 미등록 상태, 이미지, native video와 파일 오류 표시.
@@ -75,10 +76,11 @@ npm run test:e2e
 - 이번 검수 캡처: `.local/source-*.png`
 - 이미지 제작 검수: `docs/VISUALS_VERIFICATION.md`
 - 창 크기·가독성·연결 검수: `docs/READABILITY_AND_CONNECTIONS.md`
+- 창 내부 게임 실행 검수: `docs/EMBEDDED_GAME_VERIFICATION.md`
 - 초기 구조 검수 기록: `VERIFICATION.md`
 - 신규 이미지 편집 원본·PNG·실제 생성 프롬프트: `assets/production_images/portfolio-visuals-v01/`
 - 피크닉 확장본 PNG·SVG·Illustrator AI·프롬프트: `assets/production_images/picnic-expansion-v02/` (기존 v01 보존)
 
 기존 public의 이전 그래픽 파일은 보존했으며 현재 화면에서 사용하지 않습니다. 원본 AI·Blender·개인 텍스트 JSON은 public에 복사하지 않았습니다. 본문은 로컬 Pretendard를 우선 사용하고, 미설치 환경은 포함된 Inter / Noto Sans KR로 표시합니다. Acumin 원본 폰트는 배포 파일에 포함하지 않았고 워드마크는 윤곽선 SVG입니다.
 
-백엔드·DB·유료 API는 사이트에 추가하지 않았습니다. 기존 GitHub 저장소와 GitHub Pages의 main / gh-pages 배포 절차를 사용합니다. 공개 주소는 https://seung7160.github.io/yubin-lee-portfolio/ 입니다. 원본 AI와 제작 소스 폴더는 저장소에 포함하지 않습니다.
+포트폴리오는 정적 사이트이며 별도 백엔드·DB·유료 API를 추가하지 않았습니다. 게임은 기존 Render 서버의 공개 체험 경로(`/play`)를 사용합니다. 기존 계정용 로그인·저장 데이터와 체험 경로는 분리되어 있습니다. 기존 GitHub 저장소와 GitHub Pages의 main / gh-pages 배포 절차를 사용합니다. 공개 주소는 https://seung7160.github.io/yubin-lee-portfolio/ 입니다. 원본 AI와 제작 소스 폴더는 저장소에 포함하지 않습니다.

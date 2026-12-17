@@ -35,7 +35,7 @@ export default function App(){
   useEffect(()=>{const onKey=(e:globalThis.KeyboardEvent)=>{if(e.key==='Escape'&&view){e.preventDefault();close();}};document.addEventListener('keydown',onKey);return()=>document.removeEventListener('keydown',onKey);});
   function trapFocus(e:KeyboardEvent<HTMLDivElement>){
     if(!modal||e.key!=='Tab')return;
-    const nodes=[...e.currentTarget.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),video[controls],[tabindex="0"]')].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility!=='hidden');
+    const nodes=[...e.currentTarget.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),video[controls],iframe,[tabindex="0"]')].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility!=='hidden');
     const first=nodes[0],last=nodes[nodes.length-1];
     if(e.shiftKey&&(document.activeElement===first||document.activeElement===windowRef.current)){e.preventDefault();last?.focus();}
     else if(!e.shiftKey&&(document.activeElement===last||document.activeElement===windowRef.current)){e.preventDefault();first?.focus();}

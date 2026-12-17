@@ -297,27 +297,33 @@ img.account-avatar{object-fit:cover;border:1px solid var(--line)}
 .saveslot-process .process-media img,.saveslot-process .process-media video{width:100%;aspect-ratio:4/5;object-fit:contain}
 .saveslot-process .workflow .process-note{margin-top:12px;padding-top:0;border:0;font-size:12px;line-height:1.6}
 
-.last-rescue-content .game-layout{container-type:normal}
-.last-rescue-content .game-stage.game-preview{width:100%;aspect-ratio:auto;display:block;background:transparent;color:var(--ink);text-align:left}
-.game-preview>.media>img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#191b18}
-.game-launch{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
-.game-launch h3{font-size:22px;line-height:1.4}
-.game-launch p{font-size:14px;color:var(--muted);margin-top:5px}
-.game-launch>.pill{flex-shrink:0}
-.last-rescue-content .game-controls kbd{flex:0 0 86px;font-family:inherit;font-weight:600;font-size:13px;color:var(--ink)}
-.last-rescue-content .game-controls>div>span{font-size:15px}
-.game-about>p:not(.micro){font-size:16px;color:var(--muted);margin:0 0 24px}
-.game-notice>.text-link{display:inline-block;margin-top:18px}
-.game-development{margin-top:44px;border-top:1px solid var(--line);padding-top:28px}
-.game-development h3{font-size:22px;margin-bottom:18px}
-.game-development>.media{max-width:1280px;margin:auto}
-@media(min-width:901px){.last-rescue-content .game-layout{grid-template-columns:minmax(0,4fr) minmax(220px,1fr)}}
+/* The game owns the available window; project information is an optional panel. */
+.window-section-last-rescue .window-scroll{overflow:hidden;scrollbar-gutter:auto}
+.game-player{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.game-player-bar{display:flex;align-items:center;gap:8px;flex:0 0 38px;padding:3px 14px;border-bottom:1px solid var(--line)}
+.game-player-caption{font-size:12px;color:var(--muted)}
+.game-info-toggle{margin-left:auto;padding:7px 10px;font-size:13px;background:transparent;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+.game-info-toggle:hover{background:var(--placeholder)}
+.game-player-stage{position:relative;flex:1 1 0;min-height:0;background:#101319;overflow:hidden}
+.game-frame{position:absolute;inset:0;border:0;width:100%;height:100%;display:block;background:#101319}
+.game-frame.is-hidden{visibility:hidden;pointer-events:none}
+.game-loading{position:absolute;inset:0;background:#101319;pointer-events:none}
+.game-loading img{width:100%;height:100%;object-fit:contain;opacity:.62}
+.game-loading p{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:8px 14px;background:#101319;color:#f8f8f6;border:1px solid #ffffff40;border-radius:4px;white-space:nowrap;font-size:14px}
+.game-project-info{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:var(--paper);padding:28px 32px;font-size:16px}
+.game-project-info>h3{font-size:26px;margin:0 0 16px}
+.game-project-info>p{max-width:75ch;margin-bottom:24px;color:var(--muted)}
+.game-info-columns{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:32px 0}
+.game-info-columns h4{font-size:20px;margin-bottom:16px}
+.game-info-columns dl>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:12px 0;border-top:1px solid var(--line)}
+.game-info-columns kbd{font-family:inherit;font-size:14px;font-weight:600}
+.game-info-columns dt{color:var(--muted)}
+@media(max-width:900px){.game-player-bar{padding-inline:12px}.game-project-info{padding:24px 20px}.game-info-columns{grid-template-columns:1fr;gap:28px}}
+
 @media(max-width:900px){
  .process-intro{display:block;margin-bottom:28px}
  .process-intro>a{display:inline-block;margin-top:16px}
  .saveslot-process .workflow{gap:36px}
  .saveslot-process .workflow>section{display:block}
  .saveslot-process .process-description{margin-bottom:20px}
- .game-launch{display:block}
- .game-launch>.pill{margin-top:16px}
 }

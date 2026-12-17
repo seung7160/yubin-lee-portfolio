@@ -108,6 +108,21 @@ test('large readable windows, real SAVE SLOT process and connected game/channel'
   await page.goto('/#/contact');await settle(page);await expect(page.getByRole('link',{name:'Instagram · SAVE SLOT'})).toHaveAttribute('href','https://www.instagram.com/saveslot0_0/');await expect(page.getByText('채널 등록 예정')).toHaveCount(0);
   await page.goto('/#/process');await settle(page);await expect(page.getByRole('heading',{name:'무료 멀티게임 모음.zip'})).toBeVisible();await expect(page.locator('.saveslot-process .workflow>section')).toHaveCount(3);await expect(page.locator('.process-overlay img')).toHaveAttribute('src',/saveslot-process-v01\/final-poster\.jpg$/);await expect(page.getByRole('link',{name:'분리한 오버레이 보기 ↗'})).toHaveAttribute('href',/saveslot-process-v01\/figma-overlay\.png$/);
   const video=page.locator('.saveslot-process video');await video.scrollIntoViewIfNeeded();await expect.poll(()=>video.evaluate((n:HTMLVideoElement)=>Number.isFinite(n.duration)&&n.duration>5&&n.duration<7)).toBe(true);await video.evaluate((n:HTMLVideoElement)=>{n.muted=true;return n.play()});await expect.poll(()=>video.evaluate((n:HTMLVideoElement)=>n.currentTime)).toBeGreaterThan(.1);await video.evaluate((n:HTMLVideoElement)=>n.pause());
-  await page.goto('/#/last-rescue');await settle(page);await expect(page.getByRole('link',{name:'게임 열기 ↗'})).toHaveAttribute('href','https://last-rescue-private-seung27160.onrender.com/');await expect(page.locator('.game-preview img')).toHaveAttribute('src',/last-rescue-v01\/departure\.jpg$/);await expect(page.getByText('게임 빌드 등록 예정')).toHaveCount(0);
+  await page.goto('/#/last-rescue');await settle(page);await expect(page.getByTitle('LAST RESCUE 게임 실행 화면')).toHaveAttribute('src',/\/play$/);await expect(page.getByText('게임 빌드 등록 예정')).toHaveCount(0);
   const credits=await page.request.get('/media/last-rescue-v01/credits.html');expect(credits.ok()).toBe(true);expect(await credits.text()).toContain('AGPL-3.0');expect(await credits.text()).toContain('SpriteCollab');
+});
+
+test('game is embedded without login, fits the window and survives its information panel',async({page})=>{
+  test.setTimeout(90000);
+  for(const size of [{width:1366,height:657},{width:1280,height:632},{width:390,height:844},{width:320,height:568}]){
+    await page.setViewportSize(size);await page.goto('/#/last-rescue');await settle(page);
+    const frame=page.getByTitle('LAST RESCUE 게임 실행 화면'),scroll=page.locator('.window-scroll');
+    const bounds=(await frame.boundingBox())!,container=(await scroll.boundingBox())!;
+    expect(bounds.y).toBeGreaterThanOrEqual(container.y);expect(bounds.y+bounds.height).toBeLessThanOrEqual(container.y+container.height+1);
+    expect(await scroll.evaluate(n=>n.scrollHeight-n.clientHeight)).toBeLessThanOrEqual(1);expect(await scroll.evaluate(n=>n.scrollWidth-n.clientWidth)).toBeLessThanOrEqual(1);
+    const game=page.frameLocator('iframe');await expect(game.getByRole('button',{name:'게임 시작',exact:true})).toBeEnabled({timeout:60000});await expect(game.locator('input[type=password]')).toHaveCount(0);
+    await expect(page.locator('.game-loading')).toHaveCount(0);
+    const original=await frame.evaluateHandle((n:HTMLIFrameElement)=>n.contentWindow);await page.getByRole('button',{name:'프로젝트 정보',exact:true}).click();await expect(page.getByRole('heading',{name:'조작법',exact:true})).toBeVisible();await expect(page.getByRole('link',{name:'출처·라이선스 보기 ↗'})).toBeVisible();
+    await page.getByRole('button',{name:'게임으로 돌아가기',exact:true}).click();expect(await frame.evaluate((n:HTMLIFrameElement,previous)=>n.contentWindow===previous,original)).toBe(true);await original.dispose();await expect(game.getByRole('button',{name:'게임 시작',exact:true})).toBeVisible();
+  }
 });
