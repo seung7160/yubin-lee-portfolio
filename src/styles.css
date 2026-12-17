@@ -255,6 +255,32 @@
 @media(min-width:901px){.section-resume{padding-bottom:22px}.resume-group{margin-bottom:24px}.resume-row{padding:11px 0}}
 .window-layer.is-centered.is-expanded{inset:16px;padding:0;align-items:stretch}
 
+@media(min-width:901px){
+  .window-layer:not(.is-expanded){inset:clamp(40px,5.5svh,54px) clamp(36px,3.5vw,60px) clamp(40px,5.5svh,54px) 184px}
+}
+@media(min-width:901px) and (max-width:1150px){
+  .window-layer:not(.is-expanded){left:148px;right:34px}
+}
+
+/* Keep the list covers and their descriptions inside the same reading area. */
+.section-e-commerce .project-cover{
+  height:clamp(120px,calc(100cqh - 94px),345px);
+  background:var(--placeholder);
+}
+.section-e-commerce .project-cover .media,.section-e-commerce .project-cover img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.section-e-commerce .project-card:hover h3,.section-e-commerce .project-card:focus-visible h3{
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+@media(max-width:900px){
+  .section-e-commerce .project-grid{gap:20px}
+  .section-e-commerce .project-cover{height:clamp(92px,17svh,158px);margin-bottom:6px}
+}
+
 /* Long content scrolls at its readable native size. */
 
 /* SAVE SLOT: real 4:5 carousel covers + account */
@@ -280,22 +306,25 @@ img.account-avatar{object-fit:cover;border:1px solid var(--line)}
 .workflow .media img{aspect-ratio:1.6;object-fit:contain;background:var(--placeholder)}
 @media(max-width:900px){.overview-art>.media{aspect-ratio:1.2}.workflow .media img{aspect-ratio:1.6}}
 
-/* SAVE SLOT: real planning, Figma layers and the final moving carousel. */
-.section-process,.section-last-rescue{height:auto;display:block}
-.process-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;margin-bottom:36px}
-.process-intro>div{max-width:74ch}
-.process-intro h3{font-size:28px;line-height:1.35;margin:10px 0 14px}
-.process-intro p:last-child{font-size:16px;color:var(--muted)}
-.process-intro>a{flex-shrink:0;margin-top:8px}
-.saveslot-process .workflow{container-type:normal;gap:32px}
-.saveslot-process .workflow>section{min-width:0;display:grid;grid-template-rows:auto auto 1fr auto 44px;align-items:start}
-.saveslot-process .workflow h4{font-size:22px;margin:10px 0 16px;line-height:1.4}
-.saveslot-process .workflow h4 span{display:block;font-size:16px;margin-top:5px}
-.saveslot-process .process-description{font-size:16px;margin-bottom:24px}
-.saveslot-process .process-media{min-width:0;background:var(--placeholder)}
-.saveslot-process .process-layer-link{display:block;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.saveslot-process .process-media img,.saveslot-process .process-media video{width:100%;aspect-ratio:4/5;object-fit:contain}
-.saveslot-process .workflow .process-note{margin-top:12px;padding-top:0;border:0;font-size:12px;line-height:1.6}
+/* SAVE SLOT's three production stages share one view. */
+.saveslot-process{height:100%;display:flex;flex-direction:column;gap:20px;padding:22px 32px 24px}
+.process-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.process-intro .micro{color:var(--muted);letter-spacing:.11em}
+.process-intro h3{font-size:clamp(25px,2.35vw,38px);line-height:1.2;margin-top:5px}
+.process-channel,.process-evidence a{width:fit-content;white-space:nowrap;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.process-channel{margin-bottom:2px}
+.process-picker{display:none}
+.process-board{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(116px,1fr) 42px;gap:10px 24px}
+.process-step{display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0;min-height:0}
+.process-step-copy h4{display:flex;gap:9px;align-items:baseline;font-size:20px;line-height:1.25;margin-bottom:6px}
+.process-step-copy h4 span{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.process-step-copy p{font-size:14px;line-height:1.5;color:var(--muted);max-width:41ch}
+.process-media{position:relative;min-width:0;min-height:0;container-type:size;background:var(--placeholder)}
+.process-media .media{position:absolute;inset:0;display:grid;place-items:center}
+.process-media img,.process-media video{width:min(100cqw,80cqh);height:min(100cqh,125cqw);object-fit:contain}
+.process-evidence{font-size:12px;color:var(--muted)}
+.process-evidence p{line-height:1.5}
+.process-evidence a{display:inline-block;margin-top:3px;color:var(--ink)}
 
 /* The game owns the available window; project information is an optional panel. */
 .window-section-last-rescue .window-scroll{overflow:hidden;scrollbar-gutter:auto}
@@ -321,9 +350,17 @@ img.account-avatar{object-fit:cover;border:1px solid var(--line)}
 @media(max-width:900px){.game-player-bar{padding-inline:12px}.game-project-info{padding:24px 20px}.game-info-columns{grid-template-columns:1fr;gap:28px}}
 
 @media(max-width:900px){
- .process-intro{display:block;margin-bottom:28px}
- .process-intro>a{display:inline-block;margin-top:16px}
- .saveslot-process .workflow{gap:36px}
- .saveslot-process .workflow>section{display:block}
- .saveslot-process .process-description{margin-bottom:20px}
+ .saveslot-process{padding:16px 18px;gap:12px}
+ .process-intro{align-items:flex-start;padding-bottom:10px}
+ .process-intro h3{font-size:22px}
+ .process-channel{margin:3px 0 0;font-size:12px}
+ .process-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+ .process-picker button{min-height:38px;padding:5px 2px;background:none;border-bottom:2px solid transparent;font-size:13px}
+ .process-picker button[aria-pressed=true]{font-weight:700;border-bottom-color:var(--ink)}
+ .process-board{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(110px,1fr) auto}
+ .process-step[data-selected=false],.process-step-copy h4{display:none}
+ .process-step-copy p{max-width:none}
+}
+@media(max-width:390px){
+ .process-intro{flex-wrap:wrap;gap:6px}
 }
