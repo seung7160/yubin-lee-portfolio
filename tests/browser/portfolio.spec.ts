@@ -20,13 +20,13 @@ test('nine icons replace one window; expand, restore, close, Escape and focus re
   await page.getByRole('link',{name:'Profile 열기',exact:true}).click();await settle(page);await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.getByRole('link',{name:'Profile 열기',exact:true})).toBeFocused();
   expect(errors).toEqual([]);
 });
-test('commerce filters, overview, result, process, AI workflow and independent detail scroll',async({page})=>{
+test('commerce projects open directly and keep independent detail scroll',async({page})=>{
   await page.goto('/#/e-commerce');await expect(page.locator('.project-card')).toHaveCount(2);
   await settle(page);
   await expect(page.locator('.project-card .tags,.project-card .project-open')).toHaveCount(0);
   for(const subtitle of await page.locator('.project-card .card-subtitle').all())await expect(subtitle).toBeInViewport({ratio:1});
-  await page.getByRole('button',{name:'MARKETING',exact:true}).click();await expect(page.getByText('등록된 프로젝트가 없습니다.')).toBeVisible();
-  await page.getByRole('button',{name:'ALL',exact:true}).click();await page.locator('.project-card').first().click();
+  await expect(page.getByRole('navigation',{name:'프로젝트 필터'})).toHaveCount(0);
+  await page.locator('.project-card').first().click();
   await expect(page).toHaveURL(/#\/project\/commerce-01$/);await expect(page.locator('.project-first-spread .project-info')).toBeVisible();
   const art=await page.locator('.project-first-spread .overview-art').boundingBox(),info=await page.locator('.project-info').boundingBox();
   expect(info!.x).toBeGreaterThan(art!.x+art!.width);

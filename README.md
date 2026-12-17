@@ -33,7 +33,7 @@ npm run test:e2e
 - 닫기, 확대·복원, ESC 닫기, 독립 스크롤, 전환 모션과 동작 줄이기를 지원합니다.
 - 모바일·태블릿은 화면을 채우는 콘텐츠 창과 3열 홈 아이콘을 사용합니다.
 - PC 기본 창은 왼쪽 아이콘과 배경 여백을 남깁니다. 1907×918 화면 기준 기본 창은 약 1663×817px입니다. 짧은 콘텐츠는 창 안에 맞추고 긴 상세페이지는 창 내부에서 스크롤합니다.
-- E-commerce 필터 → 프로젝트 개요 → Result / Process / AI Workflow → 긴 상세페이지.
+- E-commerce 프로젝트 목록 → 프로젝트 개요 → Result / Process / AI Workflow → 긴 상세페이지.
 - Advertising 캠페인 2개, 결과·과정·AI 탭과 동일 창의 확대 화면.
 - Films, SAVE SLOT, LAST RESCUE, Profile, Process, Resume, Contact 전용 레이아웃.
 - Process는 SAVE SLOT의 자료 확인, 캐러셀 편집, 합성·검수 세 단계를 한 화면에 배치합니다. 작은 화면에서는 상단 버튼으로 단계별 표지·시안·영상을 바꿔 봅니다.

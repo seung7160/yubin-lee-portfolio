@@ -65,19 +65,14 @@ function Films({project}:{project:Project}){
   return <article className="section-content section-films"><PageHeading title="Films"/><section className="project-first-spread film-first-spread"><div><Media media={project.lead}/><p className="micro art-label">{project.type} /{project.lead.src?project.title:'영상 미등록'}</p><div className="film-thumbnails">{films.map(p=><a key={p.id} href={routeFor('films',p.id)} aria-current={p.id===project.id?'page':undefined}><Media media={p.cover}/><span className="micro">{p.type}</span></a>)}</div></div><aside className="project-info"><p className="micro">{project.type}</p><h3>{project.title}</h3><p>{project.subtitle}</p><dl className="info-list">{project.facts?project.facts.map(([t,v])=><div key={t}><dt>{t}</dt><dd>{v}</dd></div>):['형식','러닝타임','역할','사용 도구','작업 설명'].map(t=><div key={t}><dt>{t}</dt><dd className="empty-value">등록 예정</dd></div>)}</dl></aside></section></article>;
 }
 export function SectionContent({section}:{section:Section}){
-  const [filter,setFilter]=useState('ALL');
   if(section.id==='advertising')return <Campaign project={projects.find(p=>p.id==='advertising-01')!} tab="result"/>;
   if(section.id==='films')return <Films project={projects.find(p=>p.section==='films'&&p.lead.src)??projects.find(p=>p.section==='films')!}/>;
   if(section.id==='last-rescue')return <LastRescueGame/>;
   if(section.id==='process')return <SaveSlotProcess/>;
   if(section.id==='e-commerce'){
-    const list=projects.filter(p=>p.section===section.id&&(filter==='ALL'||p.scope.includes(filter)));
+    const list=projects.filter(p=>p.section===section.id);
     return <article className="section-content section-e-commerce">
       <PageHeading title={section.label}/>
-      <nav className="filter-bar" aria-label="프로젝트 필터">
-        {['ALL','AI','DESIGN','CONTENT','MARKETING'].map(tag=><button type="button" key={tag}
-          onClick={()=>setFilter(tag)} aria-pressed={filter===tag}>{tag}</button>)}
-      </nav>
       <div className="project-grid">
         {list.map(p=><a className="project-card" key={p.id} href={routeFor(section.id,p.id)}>
           <div className="project-cover"><Media media={p.cover} priority/></div>
@@ -85,7 +80,6 @@ export function SectionContent({section}:{section:Section}){
           <p className="card-subtitle">{p.subtitle}</p>
         </a>)}
       </div>
-      {!list.length&&<p className="filter-empty">등록된 프로젝트가 없습니다.</p>}
     </article>;
   }
   return <article className={'section-content section-'+section.id}>{section.id!=='profile'?<PageHeading title={section.label} meta={section.eyebrow}/>:<h2 className="visually-hidden">{section.label}</h2>}<StaticSection id={section.id}/></article>;
