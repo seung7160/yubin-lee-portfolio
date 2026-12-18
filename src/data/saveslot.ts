@@ -1,5 +1,22 @@
 import type {Media} from '../types';
 
+export const saveSlotChannel='https://www.instagram.com/saveslot0_0/';
+
+export const saveSlotPosts: {cover:string; title:string; url?:string}[]=[
+  {cover:'post-01.jpg',title:'나만의 드레스 만들기',url:'https://www.instagram.com/saveslot0_0/p/DeJl4EwIAK0/'},
+  {cover:'post-02.jpg',title:'요리 게임 모음.zip',url:'https://www.instagram.com/saveslot0_0/p/DebiVIDoIRq/'},
+  {cover:'post-03.jpg',title:'명작 추리 게임 모음.zip',url:'https://www.instagram.com/saveslot0_0/p/Deq8dJSoJzZ/'},
+  {cover:'post-04.jpg',title:'우정 파괴 게임 모음.zip',url:'https://www.instagram.com/saveslot0_0/p/DfRwA7aEvLq/'},
+  {cover:'post-05.jpg',title:'괴담 조사하는 알바, 이거 산재 되나요?',url:'https://www.instagram.com/saveslot0_0/p/DfhGrC9kspe/'},
+  {cover:'post-06.jpg',title:'용사를 구하러 갔는데 전부 망가져 있었다',url:'https://www.instagram.com/saveslot0_0/p/DfrU8qrIMdb/'},
+  {cover:'post-07.jpg',title:'수인 미용실 오픈!',url:'https://www.instagram.com/saveslot0_0/p/DetmNwwoHUN/'},
+  {cover:'post-08.jpg',title:'13년 만에 돌아온 GTA6',url:'https://www.instagram.com/saveslot0_0/p/Df42GopEkBw/'},
+  {cover:'post-09.jpg',title:'집에 있는 사람들 중 인간이 아닌 무언가가 있다',url:'https://www.instagram.com/saveslot0_0/p/DgCoIr0IJxO/'},
+  {cover:'post-10.jpg',title:'이게 다 무료라고? 스팀 무료 게임 모음.zip',url:'https://www.instagram.com/saveslot0_0/p/DeMHM2UIAGC/'},
+  {cover:'post-11.jpg',title:'친구랑 고기 잡으러 갔다가 배에 뭔가 올라탔다',url:'https://www.instagram.com/saveslot0_0/p/Dg9qXYsIEHs/'},
+  {cover:'post-12.jpg',title:'5년 만에 돌아온 도깨비 · 새 인게임 영상 공개',url:'https://www.instagram.com/saveslot0_0/p/DhC1KUgoLQc/'},
+];
+
 export const saveSlotProcess={
   title:'SAVE SLOT',
   caseTitle:'무료 멀티게임 모음.zip',
