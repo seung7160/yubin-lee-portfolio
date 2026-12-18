@@ -18,7 +18,7 @@ export function Profile(){
         <img src={assetUrl(graphics+'wordmark-outlined.svg')} alt="YUBIN LEE"/>
         <span>AI CONTENT MARKETING DESIGNER</span>
       </div>
-      <h3 className="profile-headline">아이디어를 직접 구현하는 디자이너.</h3>
+      <h3 className="profile-headline">아이디어를 직접 구현하는 디자이너</h3>
       <div className="profile-story">
         <p>그래픽 디자인, 영상 제작, 콘텐츠 기획을 기반으로<br className="profile-break"/> 생성형 AI와 코딩을 활용해 표현의 범위를 확장하고 있습니다.</p>
         <p>아이디어를 기획에서 구현까지 스스로 완성하며,<br className="profile-break"/> 기술과 디자인, 콘텐츠가 유기적으로 연결되는 결과를 지향합니다.</p>
