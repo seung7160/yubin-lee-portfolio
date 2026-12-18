@@ -63,8 +63,8 @@ function Campaign({project,tab}:{project:Project;tab:ViewTab}){
 }
 function Films({project}:{project:Project}){
   const films=projects.filter(p=>p.section==='films');
-  const labels=['형식','러닝타임','작업 시기','역할','사용 도구','작업 설명'];
   const facts=new Map(project.facts);
+  const labels=['형식','러닝타임','작업 시기','역할','사용 도구',...(facts.has('수상')?['수상']:[]),'작업 설명'];
   return <article className="section-content section-films">
     <PageHeading title="Films"/>
     <section className="project-first-spread film-first-spread">

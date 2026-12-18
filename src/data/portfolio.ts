@@ -32,6 +32,10 @@ export const projects:Project[]=[
   lead:{kind:'video',title:'숏드라마 — 소개팅 대타',src:'media/films/sogaeting.mp4',poster:'media/films/sogaeting-poster.jpg',mimeType:'video/mp4'},
   cover:{kind:'image',alt:'숏드라마 소개팅 대타 대표 장면',src:'media/films/sogaeting-poster.jpg'},
   facts:[['형식','숏드라마 · 1920×1080 · 30fps'],['러닝타임','2분 42초'],['작업 시기','2026.06 · 과제'],['역할','촬영을 제외한 전 과정 (기획 · 디렉팅 · 영상 편집 · 사운드 편집)'],['사용 도구','Premiere Pro · After Effects'],['작업 설명','숏드라마를 직접 만들어 보고 싶어 시작한 과제입니다. 촬영을 제외한 기획, 디렉팅, 편집, 사운드까지 전 과정을 맡았습니다.']]},
+{...draft('film-04','films','하나의 빛, 여러 세계','One Light, Many Worlds · 모션그래픽 쇼릴','FILM 04'),
+  lead:{kind:'video',title:'하나의 빛, 여러 세계',src:'media/films/one-light-many-worlds.mp4',poster:'media/films/one-light-many-worlds-poster.jpg',mimeType:'video/mp4'},
+  cover:{kind:'image',alt:'푸른 산 앞에서 한 줄기 빛이 보이는 하나의 빛, 여러 세계 오프닝',src:'media/films/one-light-many-worlds-poster.jpg'},
+  facts:[['형식','모션그래픽 · 3840×2160 · 23.98fps'],['러닝타임','53초'],['작업 시기','2026.11'],['역할','기획 · 제작'],['사용 도구','Claude Code · After Effects'],['수상','2026 국제사이버디자인트렌드공모전 특선'],['작업 설명','대학에 들어와 마주한 낯섦과 두려움을 눈앞에 놓인 산으로 표현했습니다. 한 줄기 빛을 따라 산을 오르는 여정에 그동안 만든 작업을 하나씩 배치해, 두려움을 넘어 표현의 세계를 넓혀 온 과정을 하나의 쇼릴로 엮었습니다.']]},
 draft('save-slot','save-slot','SAVE SLOT','게임 큐레이션 인스타그램 계정','INSTAGRAM'),
 draft('last-rescue','last-rescue','LAST RESCUE','포켓몬 팬 게임','FAN GAME')];
 export const workflow=[{number:'01',title:'Structure',korean:'구조화',body:'목적을 파악하고 제작 방향을 설계합니다.'},{number:'02',title:'Execution',korean:'실행',body:'아이디어를 실제로 작동하는 결과물로 구현합니다.'},{number:'03',title:'Refinement',korean:'개선',body:'결과물을 분석하고 더 나은 제작 방식을 탐색합니다.'}];
