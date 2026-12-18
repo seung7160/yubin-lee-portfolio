@@ -31,7 +31,7 @@ export function SaveSlot(){
     if(!autoplay)return;
     const timer=window.setInterval(()=>{
       if(!document.hidden)setIndex(current=>(current+1)%count);
-    },5000);
+    },2500);
     return ()=>window.clearInterval(timer);
   },[autoplay,count]);
 
@@ -52,16 +52,24 @@ export function SaveSlot(){
             transition={{duration:reducedMotion?0:.48,ease:[.22,1,.36,1]}}
             style={{zIndex:position===0?2:1}}
           >
+            <div className="save-slot-card-header" aria-hidden="true">
+              <img src={assetUrl(photos+'avatar.jpg')} alt="" width="28" height="28"/>
+              <span>saveslot0_0</span>
+            </div>
             <img src={assetUrl(photos+item.cover)} alt={position===0?item.title:''} width="864" height="1080"/>
-            {position===0?href?<a className="save-slot-post-link" href={href} target="_blank" rel="noreferrer" aria-label={item.title+' 게시물 열기'} onFocus={()=>setPlaying(false)}>게시물 보기 ↗</a>:null:
-              <button type="button" className="save-slot-side-button" tabIndex={-1} aria-label={position<0?'이전 카드 미리보기':'다음 카드 미리보기'} onClick={()=>move(position)}/>}
+            <div className="save-slot-card-footer">
+              {position===0?<>
+                <div className="save-slot-controls">
+                  <button type="button" aria-label="이전 게시물" onClick={()=>move(-1)}>‹</button>
+                  <button type="button" className="save-slot-autoplay" aria-label={autoplay?'자동 넘김 일시 정지':'자동 넘김 재생'} onClick={()=>setPlaying(!autoplay)}>{autoplay?'Ⅱ':'▶'}</button>
+                  <button type="button" aria-label="다음 게시물" onClick={()=>move(1)}>›</button>
+                </div>
+                <p className="save-slot-count" aria-live={autoplay?'off':'polite'}><span className="visually-hidden">{post.title}, </span>{String(index+1).padStart(2,'0')} / {count}</p>
+                {href?<a className="save-slot-post-link" href={href} target="_blank" rel="noreferrer" aria-label={item.title+' 게시물 열기'} onFocus={()=>setPlaying(false)}>게시물 보기 ↗</a>:null}
+              </>:null}
+            </div>
+            {position!==0?<button type="button" className="save-slot-side-button" tabIndex={-1} aria-label={position<0?'이전 카드 미리보기':'다음 카드 미리보기'} onClick={()=>move(position)}/>:null}
           </motion.figure>)}
-        </div>
-        <div className="save-slot-controls">
-          <button type="button" aria-label="이전 게시물" onClick={()=>move(-1)}>‹</button>
-          <p aria-live={autoplay?'off':'polite'}><span className="visually-hidden">{post.title}, </span>{String(index+1).padStart(2,'0')} / {count}</p>
-          <button type="button" className="save-slot-autoplay" aria-label={autoplay?'자동 넘김 일시 정지':'자동 넘김 재생'} onClick={()=>setPlaying(!autoplay)}>{autoplay?'Ⅱ':'▶'}</button>
-          <button type="button" aria-label="다음 게시물" onClick={()=>move(1)}>›</button>
         </div>
       </div>
     </section>
