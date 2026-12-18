@@ -10,23 +10,23 @@
   justify-items: center;
 }
 
-.save-slot-stage { width: min(100%, 800px, 94svh); }
-.save-slot-stack { position: relative; display: grid; justify-items: center; padding: 2px 0 11%; isolation: isolate; overflow: hidden; }
-.save-slot-cover { position: absolute; top: 2px; width: 44%; margin: 0; overflow: hidden; border: 1px solid #dfddd6; border-radius: 14px; background: #fff; box-shadow: 0 5px 15px #17161221; }
+.save-slot-stage { width: min(100%, 860px, 100svh); }
+.save-slot-stack { position: relative; display: grid; justify-items: center; padding: 2px 0 8%; isolation: isolate; }
+.save-slot-cover { position: absolute; top: 2px; width: 40%; margin: 0; overflow: hidden; border: 1px solid #dfddd6; border-radius: 14px; background: #fff; box-shadow: 0 5px 15px #17161221; }
 .save-slot-cover.is-current { position: relative; top: 0; }
 .save-slot-card-header { display: flex; align-items: center; gap: 8px; padding: 8px 11px; font-size: 13px; font-weight: 700; }
 .save-slot-card-header img { display: block; flex: none; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; object-fit: cover; }
 .save-slot-cover > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; }
 .save-slot-cover:not(.is-current) > :is(img,.save-slot-card-header) { filter: blur(1.2px) saturate(.84); }
 .save-slot-side-button { position: absolute; inset: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.save-slot-card-footer { display: flex; align-items: center; gap: 10px; min-height: 43px; padding: 4px 9px; border-top: 1px solid #eeece8; }
-.save-slot-post-link { margin-left: auto; padding: 5px 7px; border-radius: 6px; color: var(--ink); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.save-slot-card-footer { display: flex; align-items: center; justify-content: flex-end; min-height: 53px; padding: 6px 10px; border-top: 1px solid #eeece8; }
+.save-slot-post-link { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; }
 .save-slot-post-link:hover { background: var(--lime); color: var(--ink); }
-.save-slot-controls { display: flex; gap: 2px; }
-.save-slot-controls button { width: 28px; height: 32px; padding: 0; border: 0; border-radius: 5px; background: transparent; font-size: 23px; line-height: 1; }
+.save-slot-controls { display: grid; grid-template-columns: 44px 1fr 38px 44px; align-items: center; justify-items: center; gap: 3px; width: min(100%, 206px); min-height: 50px; margin: 0 auto; padding: 2px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.save-slot-controls button { width: 100%; height: 44px; padding: 0; border: 0; border-radius: 7px; background: transparent; font-size: 28px; line-height: 1; }
 .save-slot-controls button:hover { background: #f0efe9; }
-.save-slot-controls button.save-slot-autoplay { font-size: 13px; }
-.save-slot-count { margin: 0; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.save-slot-controls button.save-slot-autoplay { font-size: 16px; }
+.save-slot-count { margin: 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .save-slot-account { border-left: 1px solid var(--line); padding-left: clamp(14px, 2vw, 24px); }
 .save-slot-account > p.micro { margin: 0 0 8px; }
 .save-slot-account .account-head { gap: 10px; margin: 0 0 14px; }
@@ -37,13 +37,9 @@
 @media (max-width: 900px) {
   .save-slot-layout { grid-template-columns: 1fr; gap: 24px; }
   .save-slot-stage { width: min(100%, 510px); }
-  .save-slot-cover { width: 47%; }
   .save-slot-card-header { gap: 6px; padding: 6px 8px; font-size: 11px; }
   .save-slot-card-header img { width: 22px; height: 22px; }
-  .save-slot-card-footer { min-height: 36px; padding: 2px 3px; gap: 3px; }
-  .save-slot-controls { gap: 0; }
-  .save-slot-controls button { width: 21px; height: 30px; }
-  .save-slot-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .save-slot-post-link { padding: 4px; font-size: 10px; }
+  .save-slot-card-footer { min-height: 48px; padding: 5px; }
+  .save-slot-post-link { padding-inline: 7px; font-size: 12px; }
   .save-slot-account { border-left: 0; border-top: 1px solid var(--line); padding: 16px 0 0; }
 }
