@@ -27,7 +27,7 @@ export const projects:Project[]=[
 {...draft('film-02','films','AI 활용 영상','금동 봉황모양 꾸미개 · 고구려 유물을 소재로 한 AI 영상','FILM 02'),
   lead:{kind:'video',title:'AI 활용 영상 — 금동 봉황모양 꾸미개',src:'media/films/bonghwang.mp4',poster:'media/films/bonghwang-poster.jpg',mimeType:'video/mp4'},
   cover:{kind:'image',alt:'AI 활용 영상 대표 장면',src:'media/films/bonghwang-poster.jpg'},
-  facts:[['형식','AI 영상 · 1920×1080 · 30fps'],['러닝타임','1분 9초'],['작업 시기','2026.11'],['역할','기획 · 편집'],['사용 도구','시댄스'],['작업 설명','고구려 금동 봉황모양 꾸미개를 소재로, 생성형 AI로 만든 장면에 내레이션과 BGM을 더해 After Effects에서 편집했습니다.']]},
+  facts:[['형식','AI 영상 · 1920×1080 · 30fps'],['러닝타임','1분 9초'],['작업 시기','2026.11'],['역할','기획 · 편집'],['사용 도구','생성형 AI · After Effects'],['작업 설명','고구려 금동 봉황모양 꾸미개를 소재로, 생성형 AI로 만든 장면에 내레이션과 BGM을 더해 After Effects에서 편집했습니다.']]},
 {...draft('film-03','films','소개팅 대타','숏드라마 · 기획부터 편집, 사운드까지 직접 제작','FILM 03'),
   lead:{kind:'video',title:'숏드라마 — 소개팅 대타',src:'media/films/sogaeting.mp4',poster:'media/films/sogaeting-poster.jpg',mimeType:'video/mp4'},
   cover:{kind:'image',alt:'숏드라마 소개팅 대타 대표 장면',src:'media/films/sogaeting-poster.jpg'},
