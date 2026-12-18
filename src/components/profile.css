@@ -11,16 +11,16 @@
 .profile-signature{border-left:4px solid #d7fa00;padding-left:10px}
 .profile-signature img{width:170px;max-width:100%}
 .profile-signature span,.profile-facts dt,.profile-work h4{
-  font-family:Inter,sans-serif;font-weight:700;letter-spacing:.23em
+  font-family:inherit;font-weight:700;letter-spacing:.23em
 }
 .profile-headline{font-weight:900;letter-spacing:-.022em;line-height:1.2}
 .profile-motto{border-left:2px solid #d7fa00;padding-left:10px}
-.profile-motto strong{display:flex;align-items:center;gap:.3em;font-family:Inter,sans-serif;font-weight:800;font-style:italic;white-space:nowrap;letter-spacing:-.035em}
+.profile-motto strong{display:flex;align-items:center;gap:.3em;font-family:inherit;font-weight:800;font-style:normal;white-space:nowrap;letter-spacing:-.035em}
 .profile-motto img{width:1em;height:1em}
 .profile-tools{display:flex;flex-wrap:wrap;column-gap:1em}
 .profile-work ul{list-style:none;margin:0;padding:0}
 .profile-work li{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline}
-.profile-work li strong,.profile-work li>span{font-family:Inter,sans-serif}
+.profile-work li strong,.profile-work li>span{font-family:inherit}
 .profile-story p,.profile-work li p,.profile-motto p{line-height:1.54}
 .profile-marks{display:none}
 @media(min-width:901px){
