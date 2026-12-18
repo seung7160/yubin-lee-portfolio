@@ -23,7 +23,7 @@ export const projects:Project[]=[
 {...draft('film-01','films','Unleash the Dew','Mountain Dew · 20초 영상 사운드 편집','FILM 01'),
   lead:{kind:'video',title:'Mountain Dew — Unleash the Dew 사운드 편집본',src:'media/films/mountain-dew.mp4',poster:'media/films/mountain-dew-poster.jpg',mimeType:'video/mp4'},
   cover:{kind:'image',alt:'Unleash the Dew 제품과 슬로건이 표시된 마지막 장면',src:'media/films/mountain-dew-poster.jpg'},
-  facts:[['형식','사운드 편집 · 24fps'],['러닝타임','20초'],['작업 설명','캔 개봉과 탄산 분사, 자전거 라이딩, 마지막 제품 컷에 맞춰 효과음을 배치했습니다.']]},
+  facts:[['형식','제품 광고 · 24fps'],['러닝타임','20초'],['역할','사운드 편집'],['작업 설명','캔이 열리고 탄산이 터지는 장면, 자전거 주행, 마지막 제품 컷에 맞춰 효과음의 타이밍을 편집했습니다.']]},
 {...draft('film-02','films','AI 활용 영상','금동 봉황모양 꾸미개 · 고구려 유물을 소재로 한 AI 영상','FILM 02'),
   lead:{kind:'video',title:'AI 활용 영상 — 금동 봉황모양 꾸미개',src:'media/films/bonghwang.mp4',poster:'media/films/bonghwang-poster.jpg',mimeType:'video/mp4'},
   cover:{kind:'image',alt:'AI 활용 영상 대표 장면',src:'media/films/bonghwang-poster.jpg'},
